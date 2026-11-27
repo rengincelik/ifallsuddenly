@@ -7,6 +7,8 @@
 
 I Fall Suddenly is a bilingual (English and Turkish) awareness project about narcolepsy. It aims to make the condition and its symptoms easier to understand through accessible information and interactive screening tools.
 
+Technically, it is a static front end in plain JavaScript (no framework, no build step) backed by a small serverless API on Cloudflare Workers and D1.
+
 The website includes:
 
 - **Narcolepsy screening:** A preliminary screening based on the Swiss Narcolepsy Scale (SNS).
@@ -19,17 +21,30 @@ The website includes:
 
 > This website is for educational and awareness purposes only. Screening results are not a diagnosis and should not replace professional medical advice.
 
-## Technology
+## How it's built
 
-Built with:
+**Stack:** HTML, CSS, vanilla JavaScript (ES modules) · Cloudflare Workers + D1 (SQLite) · GitHub Pages. No frontend framework, package manager or build step.
 
-- HTML
-- CSS
-- Vanilla JavaScript (ES modules)
-- Cloudflare Workers and D1 for backend functionality
-- GitHub Pages for deployment
+- **Testable core** — scoring and classification live in `js/scoring.js`, which has no DOM access, and are covered by unit tests:
+  ```sh
+  node --test js/scoring.test.js
+  ```
+- **Data-driven questionnaires** — each test's scoring rules (weights, thresholds or bands) are defined in `js/config.js`. Adding a test means a config entry, its translations and one ID in the worker's allow-list; no new UI code.
+- **Own i18n engine** — `js/i18n.js` translates the page; each language is a separate module loaded with dynamic `import()`. English always loads as the fallback for missing keys; other languages load only when selected.
+- **Serverless counter API** (`worker/`) — a Cloudflare Worker with a D1 database counts page views and completed tests:
+  - `GET /tally`, `POST /tally/view`, `POST /tally/test/<id>`
+  - origin allow-list (CORS), JSON content-type check, per-IP rate limit on writes (30 requests/minute)
+  - atomic upserts (`INSERT … ON CONFLICT DO UPDATE`)
+- **Privacy by design** — answers and scores stay in the browser's memory and are never sent anywhere. The API stores only anonymous counters.
+- **Light/dark themes and responsive layout** in plain CSS.
 
-No frontend framework, package manager, or build step is required.
+To run locally, serve the folder with a static server (ES modules do not load from `file://`):
+
+```sh
+python3 -m http.server 8000     # then open http://localhost:8000
+```
+
+The deeper design notes (module graph, start-up order, worker setup) are in [`ARCHITECTURE.md`](ARCHITECTURE.md) and [`worker/README.md`](worker/README.md), currently in Turkish.
 
 
 ## Project structure
