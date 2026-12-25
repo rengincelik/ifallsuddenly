@@ -132,3 +132,10 @@ export function trackTestCompleted(testId) {
 			.catch((err) => console.warn("Test sayısı gönderilemedi:", err.message));
 	}
 }
+
+// Faydalı mı oyu: ziyaretçinin bilerek yaptığı tıklama. Yalnızca geliştirme ortamında gönderilmez.
+export async function sendVote(value) {
+	if (!workerUrl) throw new Error("worker kapalı");
+	if (["", "localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) return;
+	await callWorker("POST", `/tally/feedback/${value}`);
+}

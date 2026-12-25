@@ -455,3 +455,80 @@ sup { line-height: 0; }
 .scroll-box.is-scrolling::-webkit-scrollbar-thumb {
 	background: var(--muted);
 }
+
+/* ===== Geri bildirim ===== */
+.vote-buttons { display: flex; justify-content: center; gap: .75rem; }
+.vote-buttons .btn { font-size: 1.25rem; }
+.vote-buttons .btn[aria-pressed="true"] { background: var(--accent-soft); }
+.vote-buttons .btn:disabled { cursor: default; }
+.vote-buttons .btn[aria-pressed="true"]:disabled { opacity: 1; }
+
+.feedback-form {
+	display: grid;
+	gap: .5rem;
+	max-width: 30rem;
+	margin: 1.5rem auto;
+	text-align: left;
+}
+.feedback-form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.feedback-form legend { padding: 0; margin-bottom: .5rem; }
+.feedback-form textarea,
+.feedback-form input[type="text"],
+.feedback-form input[type="email"] {
+	width: 100%;
+	font: inherit;
+	color: var(--text);
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	padding: .6rem .8rem;
+}
+.feedback-form textarea { resize: vertical; }
+.feedback-form .btn { justify-self: center; }
+.feedback-form .tip { margin: .25rem 0; }
+
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip { position: relative; cursor: pointer; }
+.chip input { position: absolute; opacity: 0; pointer-events: none; }
+.chip span {
+	display: block;
+	padding: .3rem .9rem;
+	border: 1px solid var(--border);
+	border-radius: 999px;
+	background: var(--surface);
+}
+.chip input:checked + span { background: var(--accent-soft); border-color: var(--accent-strong); }
+.chip input:focus-visible + span { outline: 3px solid var(--accent-strong); outline-offset: 2px; }
+
+.check { display: flex; gap: .5rem; align-items: flex-start; font-size: .95rem; }
+.check input { margin-top: .4rem; }
+.hp { position: absolute; left: -9999px; }
+
+/* ===== Gelen mesajlar ===== */
+.messages { max-width: 30rem; margin: 2rem auto 0; }
+.messages-title { font-size: 1.05rem; }
+.message-card {
+	margin: 0;
+	min-height: 9rem;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	padding: 1rem 1.25rem;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	overflow-wrap: anywhere;
+}
+.message-card blockquote { margin: 0 0 .4rem; }
+.message-dots { display: flex; justify-content: center; flex-wrap: wrap; }
+.message-dots button { width: 1.5rem; height: 1.5rem; padding: 0; border: 0; background: none; cursor: pointer; }
+.message-dots button::before {
+	content: "";
+	display: block;
+	width: .5rem;
+	height: .5rem;
+	margin: auto;
+	border-radius: 50%;
+	background: var(--border);
+}
+.message-dots button[aria-current="true"]::before { background: var(--accent-strong); }

@@ -268,9 +268,33 @@ export default {
     button: "WhatsApp'ta paylaş",
   },
 
+  feedback: {
+    title: "Geri bildirim",
+    question: "Bu sayfa faydalı oldu mu?",
+    yes: "Evet, faydalı",
+    no: "Hayır, faydalı değil",
+    thanks: "Teşekkürler!",
+    voteError: "Oyun gönderilemedi.",
+    tagsLabel: "Sayfa nasıldı? (isteğe bağlı)",
+    tags: { simple: "Sade", cluttered: "Karışık", clear: "Anlaşılır", long: "Fazla uzun" },
+    message: "Şöyle olsa daha iyi olurdu…",
+    nick: "Nick (isteğe bağlı)",
+    email: "E-posta (cevap istersen)",
+    publish: "Mesajım sitede nick'imle ya da isimsiz paylaşılabilir",
+    privacy: "Lütfen sağlık bilgisi ya da kişisel bilgi yazma. Mesajın Web3Forms servisi üzerinden e-postama iletilir.",
+    send: "Gönder",
+    sending: "Gönderiliyor…",
+    sent: "Mesajın ulaştı, teşekkürler!",
+    empty: "Bir etiket seç ya da bir şeyler yaz.",
+    error: "Gönderilemedi. Yazdıkların duruyor; tekrar deneyebilir ya da e-posta atabilirsin.",
+    mail: "Doğrudan yazmak istersen:",
+  },
+
+  messages: { title: "Gelen mesajlar" },
+
   footer: {
 	  role: "Designed & developed by Rengin Çelik",
     note: "Bu sayfa bir teşhis aracı değildir. Yalnızca bir nöroloji veya uyku uzmanına gitmen gerekip gerekmediği konusunda fikir verir. Cevapların bu cihazdan çıkmaz, hiçbir yere kaydedilmez.",
-    statsNote: "Bu site yalnızca ziyaret ve tamamlanan test sayısını anonim olarak sayar. Cevapların ve sonucun hiçbir yere gönderilmez.",
+    statsNote: "Bu site yalnızca ziyaret, tamamlanan test ve 👍/👎 sayısını anonim olarak sayar. Cevapların ve sonucun hiçbir yere gönderilmez.",
   },
 };

@@ -12,6 +12,8 @@ import { initRichText } from "./richtext.js";
 import { initTheme, onThemeChange } from "./theme.js";
 import { initSymptoms } from "./symptoms.js";
 import { initScrollBoxes } from "./scrollbox.js";
+import { initFeedback } from "./feedback.js";
+import { initMessages } from "./messages.js";
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -24,6 +26,8 @@ initShare();
 initRichText();
 initScrollBoxes();
 initSymptoms();
+initFeedback();
+initMessages(); // beklenmez: dosya gelince kutu kendi kendine açılır
 initStats(); // beklenmez: sayılar gelince kutu kendi kendine açılır
 
 const quizPanel = $("#quiz-panel");

@@ -75,6 +75,15 @@
 					<span class="stat-label" data-i18n="home.tests"></span>
 				</div>
 			</div>
+			<!-- messages.js doldurur (data/messages.json); 3'ten az mesaj varsa gizli kalır -->
+			<div class="messages" id="messages" role="region" data-i18n-aria-label="messages.title" aria-label="Messages" hidden>
+				<h3 class="messages-title" data-i18n="messages.title"></h3>
+				<figure class="message-card">
+					<blockquote id="message-text"></blockquote>
+					<figcaption id="message-nick" class="muted"></figcaption>
+				</figure>
+				<div class="message-dots" id="message-dots"></div>
+			</div>
 		</div>
 	</section>
 	
@@ -210,6 +219,55 @@
 			
 			<!-- main.js yazar (tests.<id>.copyright), telif satırı olmayan testte gizli kalır -->
 			<p id="test-copyright" class="muted tip" hidden></p>
+		</div>
+	</section>
+
+	<!-- FEEDBACK: feedback.js yönetir -->
+	<section id="feedback" class="section">
+		<div class="container">
+			<h2 data-i18n="feedback.title"></h2>
+
+			<div class="vote" id="vote">
+				<p data-i18n="feedback.question"></p>
+				<div class="vote-buttons">
+					<button type="button" class="btn btn-ghost" data-vote="up" data-i18n-aria-label="feedback.yes" aria-label="Yes">👍</button>
+					<button type="button" class="btn btn-ghost" data-vote="down" data-i18n-aria-label="feedback.no" aria-label="No">👎</button>
+				</div>
+				<p class="muted" id="vote-status" role="status"></p>
+			</div>
+
+			<!-- config.js > FEEDBACK.accessKey boşsa form gizli kalır, yalnızca e-posta linki görünür -->
+			<form class="feedback-form" id="feedback-form" hidden>
+				<fieldset>
+					<legend data-i18n="feedback.tagsLabel"></legend>
+					<div class="chips">
+						<label class="chip"><input type="checkbox" name="tag" value="sade"><span data-i18n="feedback.tags.simple"></span></label>
+						<label class="chip"><input type="checkbox" name="tag" value="karisik"><span data-i18n="feedback.tags.cluttered"></span></label>
+						<label class="chip"><input type="checkbox" name="tag" value="anlasilir"><span data-i18n="feedback.tags.clear"></span></label>
+						<label class="chip"><input type="checkbox" name="tag" value="uzun"><span data-i18n="feedback.tags.long"></span></label>
+					</div>
+				</fieldset>
+
+				<label for="fb-message" data-i18n="feedback.message"></label>
+				<textarea id="fb-message" name="message" rows="4" maxlength="1000"></textarea>
+
+				<label for="fb-nick" data-i18n="feedback.nick"></label>
+				<input id="fb-nick" name="nick" type="text" maxlength="30" autocomplete="off">
+
+				<label for="fb-email" data-i18n="feedback.email"></label>
+				<input id="fb-email" name="email" type="email" autocomplete="email">
+
+				<label class="check"><input type="checkbox" name="publish"><span data-i18n="feedback.publish"></span></label>
+
+				<!-- bot tuzağı: insanlar görmez -->
+				<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+				<p class="muted tip" data-i18n="feedback.privacy"></p>
+				<button type="submit" class="btn" data-i18n="feedback.send"></button>
+				<p id="feedback-status" role="status"></p>
+			</form>
+
+			<p class="muted"><span data-i18n="feedback.mail"></span> <a href="mailto:ifallsuddenly@gmail.com">ifallsuddenly@gmail.com</a></p>
 		</div>
 	</section>
 </main>

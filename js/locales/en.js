@@ -258,6 +258,30 @@ export default {
     button: "Share on WhatsApp",
   },
 
+  feedback: {
+    title: "Feedback",
+    question: "Was this page helpful?",
+    yes: "Yes, helpful",
+    no: "No, not helpful",
+    thanks: "Thank you!",
+    voteError: "Your vote could not be sent.",
+    tagsLabel: "How was the page? (optional)",
+    tags: { simple: "Simple", cluttered: "Cluttered", clear: "Clear", long: "Too long" },
+    message: "It would be better if…",
+    nick: "Nickname (optional)",
+    email: "Email (if you want a reply)",
+    publish: "My message may be shown on the site, with my nickname or anonymously",
+    privacy: "Please do not include health or personal information. Your message is delivered to my email through Web3Forms.",
+    send: "Send",
+    sending: "Sending…",
+    sent: "Your message arrived, thank you!",
+    empty: "Pick a tag or write something.",
+    error: "Could not send. Your text is still here; try again or send an email.",
+    mail: "Or write directly:",
+  },
+
+  messages: { title: "Messages" },
+
   footer: {
     role: "Designed & developed by Rengin Çelik",
     note: "This page is not a diagnostic tool. It only gives an idea of whether you should see a neurologist or sleep specialist. Your answers never leave this device and are not stored anywhere.",

@@ -828,6 +828,13 @@ Sayılar `Intl.NumberFormat` ile aktif dilin sayı biçimine göre yazılır. Di
 
 ---
 
+## Geri bildirim ve mesajlar
+
+- `js/feedback.js`: 👍/👎 oyu `stats.js > sendVote` ile Worker'a, form mesajı Web3Forms ile e-postaya gider. Anahtar: `config.js > FEEDBACK.accessKey` (boşsa form gizli).
+- `js/messages.js`: `data/messages.json` içindeki mesajları 5 saniyede bir döndürür (en az 3 mesaj). Yalnızca izin verilen mesajlar elle eklenir.
+
+---
+
 ## 8. Worker ve D1
 
 Cloudflare Worker, siteden bağımsız yayınlanır.

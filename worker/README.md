@@ -9,10 +9,17 @@ Cloudflare Workers + D1. Görüntülenme sayısını ve her test için tamamlanm
 | `GET /tally` | `{ views, tests, byTest }` döndürür. `tests` = tüm testlerin toplamı, `byTest` = `{ sns: n, ess: n }` |
 | `POST /tally/view` | `views` +1, güncel sayıları döndürür |
 | `POST /tally/test/<id>` | `test_<id>` +1, güncel sayıları döndürür |
+| `POST /tally/feedback/<up\|down>` | `feedback_<up\|down>` +1 (`GET /tally` yanıtında görünmez) |
 
 - `<id>` yalnızca `src/index.js > TEST_IDS` içindeyse kabul edilir (`sns`, `ess`), değilse 404. Eski `POST /tally/test` rotası yok (404).
 - `POST` yalnızca `ALLOWED_ORIGINS` içindeki sitelerden kabul edilir, değilse 403.
 - Tablo: `counters(name TEXT PRIMARY KEY, n INTEGER)`. Satırlar `views` ve her test için `test_<id>`. Satırlar ilk artırmada kendiliğinden oluşur, şemada başlangıç satırı gerekmez.
+
+Oyları görmek için:
+
+```bash
+npx wrangler d1 execute narkolepsi-tally --remote --command="SELECT * FROM counters"
+```
 
 ## İlk kurulum (hesap açma dahil)
 
