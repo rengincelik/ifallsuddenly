@@ -1,17 +1,17 @@
-// Geri bildirim: 👍/👎 oyu (Worker), sayfa yorumu ve mesaj formu (Web3Forms → e-posta).
+// İletişim: tek seçimlik ifade (Worker sayacı) ve mesaj formu (Web3Forms → e-posta).
 import { FEEDBACK } from "./config.js";
 import { t, onLangChange } from "./i18n.js";
-import { sendVote } from "./stats.js";
+import { sendReaction } from "./stats.js";
 
-const VOTE_KEY = "ifs-vote"; // tarayıcı başına bir oy
+const REACTION_KEY = "ifs-reaction"; // tarayıcı başına bir ifade
 const ENDPOINT = "https://api.web3forms.com/submit";
 
-function readVote() {
-	try { return localStorage.getItem(VOTE_KEY); } catch { return null; }
+function readReaction() {
+	try { return localStorage.getItem(REACTION_KEY); } catch { return null; }
 }
 
-function storeVote(value) {
-	try { localStorage.setItem(VOTE_KEY, value); } catch { /* özel pencere vb. */ }
+function storeReaction(value) {
+	try { localStorage.setItem(REACTION_KEY, value); } catch { /* özel pencere vb. */ }
 }
 
 // Durum satırı: metin yerine anahtar tutulur, dil değişince yeniden yazılır
@@ -22,39 +22,38 @@ function statusLine(el) {
 	return (next) => { key = next; render(); };
 }
 
-function initVote() {
-	const buttons = [...document.querySelectorAll("[data-vote]")];
-	const setStatus = statusLine(document.getElementById("vote-status"));
+function initReactions() {
+	const buttons = [...document.querySelectorAll("[data-reaction]")];
+	const setStatus = statusLine(document.getElementById("reaction-status"));
 
 	const lock = (value) => buttons.forEach((b) => {
 		b.disabled = value !== null;
-		b.setAttribute("aria-pressed", String(b.dataset.vote === value));
+		b.setAttribute("aria-pressed", String(b.dataset.reaction === value));
 	});
 
-	const previous = readVote();
+	const previous = readReaction();
 	if (previous) {
 		lock(previous);
 		setStatus("feedback.thanks");
 	}
 
 	buttons.forEach((button) => button.addEventListener("click", async () => {
-		const value = button.dataset.vote;
+		const value = button.dataset.reaction;
 		lock(value);
 		try {
-			await sendVote(value);
-			storeVote(value);
+			await sendReaction(value);
+			storeReaction(value);
 			setStatus("feedback.thanks");
 		} catch (err) {
-			console.warn("Oy gönderilemedi:", err.message);
+			console.warn("İfade gönderilemedi:", err.message);
 			lock(null);
-			setStatus("feedback.voteError");
+			setStatus("feedback.reactError");
 		}
 	}));
 }
 
-// İki formun ortak gönderimi. build(data) null dönerse gönderilmez.
-function initForm(id, emptyKey, build) {
-	const form = document.getElementById(id);
+function initForm() {
+	const form = document.getElementById("message-form");
 	if (!FEEDBACK.accessKey) return;
 	form.hidden = false;
 
@@ -64,11 +63,12 @@ function initForm(id, emptyKey, build) {
 	form.addEventListener("submit", async (event) => {
 		event.preventDefault();
 		const data = new FormData(form);
-		const fields = build(data);
-		if (!fields) {
-			setStatus(emptyKey);
+		const message = data.get("message").trim();
+		if (!message) {
+			setStatus("note.empty");
 			return;
 		}
+		const isPublic = data.get("visibility") === "public";
 
 		submit.disabled = true;
 		setStatus("feedback.sending");
@@ -80,7 +80,10 @@ function initForm(id, emptyKey, build) {
 					access_key: FEEDBACK.accessKey,
 					from_name: "I Fall Suddenly",
 					botcheck: data.has("botcheck"),
-					...fields,
+					// Konu satırı özel mi yayınlanabilir mi gösterir
+					subject: `I Fall Suddenly: ${isPublic ? "SİTE mesajı (yayınlanabilir)" : "ÖZEL mesaj"}`,
+					message,
+					nick: data.get("nick").trim() || "-",
 				}),
 			});
 			const out = await res.json();
@@ -96,32 +99,7 @@ function initForm(id, emptyKey, build) {
 	});
 }
 
-// Sayfa hakkında geri bildirim (her zaman özel)
-const pageFeedback = (data) => {
-	const tags = data.getAll("tag").join(", ");
-	const message = data.get("message").trim();
-	if (!tags && !message) return null;
-	return {
-		subject: "I Fall Suddenly: sayfa geri bildirimi",
-		message: message || "-",
-		etiketler: tags || "-",
-	};
-};
-
-// Mesaj: konu satırı özel mi yayınlanabilir mi gösterir
-const note = (data) => {
-	const message = data.get("message").trim();
-	if (!message) return null;
-	const isPublic = data.get("visibility") === "public";
-	return {
-		subject: `I Fall Suddenly: ${isPublic ? "SİTE mesajı (yayınlanabilir)" : "ÖZEL mesaj"}`,
-		message,
-		nick: data.get("nick").trim() || "-",
-	};
-};
-
 export function initFeedback() {
-	initVote();
-	initForm("feedback-form", "feedback.empty", pageFeedback);
-	initForm("message-form", "note.empty", note);
+	initReactions();
+	initForm();
 }

@@ -229,47 +229,28 @@
 		<div class="container">
 			<h2 data-i18n="feedback.title"></h2>
 
-			<div class="vote" id="vote">
-				<p data-i18n="feedback.question"></p>
-				<div class="vote-buttons">
-					<button type="button" class="btn btn-ghost" data-vote="up" data-i18n-aria-label="feedback.yes" aria-label="Yes">👍</button>
-					<button type="button" class="btn btn-ghost" data-vote="down" data-i18n-aria-label="feedback.no" aria-label="No">👎</button>
+			<div class="reactions-block">
+				<h3 data-i18n="feedback.reactTitle"></h3>
+				<div class="reactions">
+					<button type="button" class="reaction" data-reaction="up" aria-pressed="false"><span aria-hidden="true">👍</span><span data-i18n="feedback.reactions.up"></span></button>
+					<button type="button" class="reaction" data-reaction="down" aria-pressed="false"><span aria-hidden="true">👎</span><span data-i18n="feedback.reactions.down"></span></button>
+					<button type="button" class="reaction" data-reaction="simple" aria-pressed="false"><span aria-hidden="true">✨</span><span data-i18n="feedback.reactions.simple"></span></button>
+					<button type="button" class="reaction" data-reaction="clear" aria-pressed="false"><span aria-hidden="true">💡</span><span data-i18n="feedback.reactions.clear"></span></button>
+					<button type="button" class="reaction" data-reaction="cluttered" aria-pressed="false"><span aria-hidden="true">🌀</span><span data-i18n="feedback.reactions.cluttered"></span></button>
+					<button type="button" class="reaction" data-reaction="long" aria-pressed="false"><span aria-hidden="true">📜</span><span data-i18n="feedback.reactions.long"></span></button>
 				</div>
-				<p class="muted" id="vote-status" role="status"></p>
+				<p class="muted" id="reaction-status" role="status"></p>
 			</div>
 
-			<!-- config.js > FEEDBACK.accessKey boşsa iki form da gizli kalır -->
-			<form class="feedback-form" id="feedback-form" hidden>
-				<fieldset>
-					<legend data-i18n="feedback.tagsLabel"></legend>
-					<div class="chips">
-						<label class="chip"><input type="checkbox" name="tag" value="sade"><span data-i18n="feedback.tags.simple"></span></label>
-						<label class="chip"><input type="checkbox" name="tag" value="karisik"><span data-i18n="feedback.tags.cluttered"></span></label>
-						<label class="chip"><input type="checkbox" name="tag" value="anlasilir"><span data-i18n="feedback.tags.clear"></span></label>
-						<label class="chip"><input type="checkbox" name="tag" value="uzun"><span data-i18n="feedback.tags.long"></span></label>
-					</div>
-				</fieldset>
-
-				<label for="fb-message" data-i18n="feedback.message"></label>
-				<textarea id="fb-message" name="message" rows="4" maxlength="1000"></textarea>
-
-				<!-- bot tuzağı: insanlar görmez -->
-				<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-				<p class="muted tip" data-i18n="feedback.privacy"></p>
-				<button type="submit" class="btn" data-i18n="feedback.send"></button>
-				<p role="status" data-status></p>
-			</form>
-
-			<!-- Siteye / bana mesaj. Hiçbir mesaj kendiliğinden yayınlanmaz. -->
+			<!-- config.js > FEEDBACK.accessKey boşsa form gizli kalır. Hiçbir mesaj kendiliğinden yayınlanmaz. -->
 			<form class="feedback-form" id="message-form" hidden>
 				<h3 data-i18n="note.title"></h3>
 
-				<label for="note-name" data-i18n="note.name"></label>
-				<input id="note-name" name="nick" type="text" maxlength="30" autocomplete="off">
-
 				<label for="note-message" data-i18n="note.message"></label>
 				<textarea id="note-message" name="message" rows="4" maxlength="300" required></textarea>
+
+				<label for="note-name" data-i18n="note.name"></label>
+				<input id="note-name" name="nick" type="text" maxlength="30" autocomplete="off">
 
 				<fieldset>
 					<legend data-i18n="note.visibility"></legend>

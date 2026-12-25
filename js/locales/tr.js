@@ -271,30 +271,24 @@ export default {
 
   feedback: {
     title: "İletişim",
-    question: "Bu sayfa faydalı oldu mu?",
-    yes: "Evet, faydalı",
-    no: "Hayır, faydalı değil",
+    reactTitle: "İfade bırak",
+    reactions: { up: "Faydalı", down: "Faydasız", simple: "Sade", clear: "Anlaşılır", cluttered: "Karışık", long: "Uzun" },
     thanks: "Teşekkürler!",
-    voteError: "Oyun gönderilemedi.",
-    tagsLabel: "Sayfa nasıldı? (isteğe bağlı)",
-    tags: { simple: "Sade", cluttered: "Karışık", clear: "Anlaşılır", long: "Fazla uzun" },
-    message: "Şöyle olsa daha iyi olurdu…",
-    privacy: "Lütfen sağlık bilgisi ya da kişisel bilgi yazma. Mesajın Web3Forms servisi üzerinden e-postama iletilir.",
+    reactError: "İfaden gönderilemedi.",
     send: "Gönder",
     sending: "Gönderiliyor…",
     sent: "Mesajın ulaştı, teşekkürler!",
-    empty: "Bir etiket seç ya da bir şeyler yaz.",
     error: "Gönderilemedi. Yazdıkların duruyor, tekrar deneyebilirsin.",
   },
 
   note: {
-    title: "Mesaj bırak",
-    name: "İsim (isteğe bağlı)",
+    title: "Mesaj yaz",
     message: "Mesajın",
+    name: "Nick (isteğe bağlı)",
     visibility: "Kimler görsün?",
-    private: "Özel, sadece ben",
-    public: "Sitede paylaşılabilir",
-    privacy: "Lütfen sağlık bilgisi ya da kişisel bilgi yazma. Mesajın Web3Forms servisi üzerinden bana iletilir. Sitede paylaşılacak mesajlar onaydan sonra eklenir.",
+    private: "🔒 Sadece yazar",
+    public: "🌍 Herkes",
+    privacy: "Lütfen sağlık bilgisi ya da kişisel bilgi yazma. Mesajın Web3Forms servisi üzerinden bana iletilir. “Herkes” mesajları onaydan sonra sitede görünür.",
     empty: "Önce bir mesaj yaz.",
   },
 
@@ -303,6 +297,6 @@ export default {
   footer: {
 	  role: "Designed & developed by Rengin Çelik",
     note: "Bu sayfa bir teşhis aracı değildir. Yalnızca bir nöroloji veya uyku uzmanına gitmen gerekip gerekmediği konusunda fikir verir. Cevapların bu cihazdan çıkmaz, hiçbir yere kaydedilmez.",
-    statsNote: "Bu site yalnızca ziyaret, tamamlanan test ve 👍/👎 sayısını anonim olarak sayar. Cevapların ve sonucun hiçbir yere gönderilmez.",
+    statsNote: "Bu site yalnızca ziyaret, tamamlanan test ve ifade sayısını anonim olarak sayar. Cevapların ve sonucun hiçbir yere gönderilmez.",
   },
 };

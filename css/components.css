@@ -457,11 +457,32 @@ sup { line-height: 0; }
 }
 
 /* ===== Geri bildirim ===== */
-.vote-buttons { display: flex; justify-content: center; gap: .75rem; }
-.vote-buttons .btn { font-size: 1.25rem; }
-.vote-buttons .btn[aria-pressed="true"] { background: var(--accent-soft); }
-.vote-buttons .btn:disabled { cursor: default; }
-.vote-buttons .btn[aria-pressed="true"]:disabled { opacity: 1; }
+.reactions {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: .5rem;
+	max-width: 30rem;
+	margin: .75rem auto;
+}
+.reaction {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: .1rem;
+	padding: .6rem .25rem;
+	font: inherit;
+	font-size: .85rem;
+	color: var(--text);
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	cursor: pointer;
+}
+.reaction span:first-child { font-size: 1.4rem; }
+.reaction:hover:not(:disabled) { background: var(--accent-soft); }
+.reaction:disabled { cursor: default; opacity: .5; }
+.reaction[aria-pressed="true"] { opacity: 1; background: var(--accent-soft); border-color: var(--accent-strong); }
+@media (min-width: 30rem) { .reactions { grid-template-columns: repeat(6, 1fr); } }
 
 .feedback-form {
 	display: grid;
@@ -500,7 +521,7 @@ sup { line-height: 0; }
 .chip input:focus-visible + span { outline: 3px solid var(--accent-strong); outline-offset: 2px; }
 
 .feedback-form h3 { text-align: center; }
-#message-form { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+#message-form { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
 .hp { position: absolute; left: -9999px; }
 
 /* ===== Gelen mesajlar ===== */

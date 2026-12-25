@@ -261,30 +261,24 @@ export default {
 
   feedback: {
     title: "Contact",
-    question: "Was this page helpful?",
-    yes: "Yes, helpful",
-    no: "No, not helpful",
+    reactTitle: "Leave a reaction",
+    reactions: { up: "Helpful", down: "Not helpful", simple: "Simple", clear: "Clear", cluttered: "Cluttered", long: "Long" },
     thanks: "Thank you!",
-    voteError: "Your vote could not be sent.",
-    tagsLabel: "How was the page? (optional)",
-    tags: { simple: "Simple", cluttered: "Cluttered", clear: "Clear", long: "Too long" },
-    message: "It would be better if…",
-    privacy: "Please do not include health or personal information. Your message is delivered to my email through Web3Forms.",
+    reactError: "Your reaction could not be sent.",
     send: "Send",
     sending: "Sending…",
     sent: "Your message arrived, thank you!",
-    empty: "Pick a tag or write something.",
     error: "Could not send. Your text is still here, you can try again.",
   },
 
   note: {
-    title: "Leave a message",
-    name: "Name (optional)",
+    title: "Write a message",
     message: "Your message",
+    name: "Nickname (optional)",
     visibility: "Who can see it?",
-    private: "Private, only me",
-    public: "Can be shown on the site",
-    privacy: "Please do not include health or personal information. Your message reaches me through Web3Forms. Messages for the site are added after approval.",
+    private: "🔒 Just author",
+    public: "🌍 Everyone",
+    privacy: "Please do not include health or personal information. Your message reaches me through Web3Forms. “Everyone” messages appear on the site after approval.",
     empty: "Write a message first.",
   },
 
@@ -293,6 +287,6 @@ export default {
   footer: {
     role: "Designed & developed by Rengin Çelik",
     note: "This page is not a diagnostic tool. It only gives an idea of whether you should see a neurologist or sleep specialist. Your answers never leave this device and are not stored anywhere.",
-    statsNote: "This site only counts visits and completed tests, anonymously. Your answers and results are never sent.",
+    statsNote: "This site only counts visits, completed tests and reactions, anonymously. Your answers and results are never sent.",
   },
 };

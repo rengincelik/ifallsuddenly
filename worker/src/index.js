@@ -5,12 +5,13 @@
 // GET  /tally            → { views, tests, byTest }
 // POST /tally/view       → views +1
 // POST /tally/test/<id>  → test_<id> +1
-// POST /tally/feedback/<up|down> → feedback_<up|down> +1
+// POST /tally/reaction/<id> → reaction_<id> +1
 //
 // IP, ziyaretçi kimliği, cevap veya dil D1 veritabanına kaydedilmez.
 // Origin kontrolü bir güvenlik duvarı değil, temel bir CORS filtresidir.
 
 const TEST_IDS = ["sns", "ess"];
+const REACTION_IDS = ["up", "down", "simple", "clear", "cluttered", "long"];
 
 function json(body, status, headers = {}) {
   return new Response(JSON.stringify(body), {
@@ -114,8 +115,11 @@ export default {
           TEST_IDS.includes(rest.slice("test/".length))
         ) {
           counter = `test_${rest.slice("test/".length)}`;
-        } else if (rest === "feedback/up" || rest === "feedback/down") {
-          counter = rest.replace("/", "_");
+        } else if (
+          rest.startsWith("reaction/") &&
+          REACTION_IDS.includes(rest.slice("reaction/".length))
+        ) {
+          counter = `reaction_${rest.slice("reaction/".length)}`;
         }
 
         if (!counter) {
