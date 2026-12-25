@@ -17,6 +17,14 @@
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
+  transition: transform .25s ease;
+}
+
+/* header.js: aşağı kaydırınca saklanır. Klavye odağı içindeyse her zaman görünür. */
+.site-header.is-hidden:not(:focus-within) { transform: translateY(-100%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header { transition: none; }
 }
 
 .header-inner {
@@ -38,6 +46,7 @@
 .site-nav { display: flex; gap: 1.1rem; }
 
 .site-nav a {
+  white-space: nowrap;
   color: var(--muted);
   text-decoration: none;
   font-size: .95rem;
@@ -281,10 +290,15 @@
 
 @media (max-width: 30rem) {
   .lead { font-size: 1.3rem; }
-  .site-nav { gap: .8rem; }
+  .site-nav { gap: .65rem; }
   .site-nav a { font-size: .88rem; }
   .brand { font-size: 1.05rem; }
   .section { padding: 3.5rem 0; }
+}
+
+@media (max-width: 22rem) {
+  .site-nav { gap: .45rem; }
+  .site-nav a { font-size: .8rem; }
 }
 
 .bolum-ayirici {

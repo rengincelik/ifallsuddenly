@@ -14,6 +14,7 @@ export default {
     about: "About me",
     narcolepsy: "Narcolepsy",
     test: "Test",
+    contact: "Contact",
   },
 
   lang: { label: "Language" },
@@ -259,7 +260,7 @@ export default {
   },
 
   feedback: {
-    title: "Feedback",
+    title: "Contact",
     question: "Was this page helpful?",
     yes: "Yes, helpful",
     no: "No, not helpful",
@@ -287,7 +288,7 @@ export default {
     empty: "Write a message first.",
   },
 
-  messages: { title: "Messages" },
+  messages: { title: "Messages", prev: "Previous message", next: "Next message" },
 
   footer: {
     role: "Designed & developed by Rengin Çelik",

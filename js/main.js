@@ -14,6 +14,7 @@ import { initSymptoms } from "./symptoms.js";
 import { initScrollBoxes } from "./scrollbox.js";
 import { initFeedback } from "./feedback.js";
 import { initMessages } from "./messages.js";
+import { initHeader } from "./header.js";
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -22,6 +23,7 @@ await initI18n();
 initLangSwitch();
 initTheme();
 initSite();
+initHeader();
 initShare();
 initRichText();
 initScrollBoxes();

@@ -831,7 +831,8 @@ Sayılar `Intl.NumberFormat` ile aktif dilin sayı biçimine göre yazılır. Di
 ## Geri bildirim ve mesajlar
 
 - `js/feedback.js`: 👍/👎 oyu `stats.js > sendVote` ile Worker'a, iki formun mesajı (sayfa yorumu ve özel/yayınlanabilir mesaj) Web3Forms ile e-postaya gider. Anahtar: `config.js > FEEDBACK.accessKey` (boşsa form gizli).
-- `js/messages.js`: `data/messages.json` içindeki mesajları 5 saniyede bir döndürür (en az 3 mesaj). Yalnızca izin verilen mesajlar elle eklenir.
+- `js/messages.js`: `data/messages.json` içindeki mesajları 5 saniyede bir döndürür (en az 3 mesaj, oklar ve noktalarla elle geçiş). Yalnızca izin verilen mesajlar elle eklenir.
+- `js/header.js`: header aşağı kaydırınca saklanır, yukarı kaydırınca geri gelir.
 
 ---
 

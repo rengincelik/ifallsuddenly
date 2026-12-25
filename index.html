@@ -36,6 +36,7 @@
 			<a href="#about" data-i18n="nav.about"></a>
 			<a href="#narcolepsy" data-i18n="nav.narcolepsy"></a>
 			<a href="#test" data-i18n="nav.test"></a>
+			<a href="#contact" data-i18n="nav.contact"></a>
 		</nav>
 		<div class="header-tools">
 			<div class="lang-list" id="lang-list" role="group" data-i18n-aria-label="lang.label" aria-label="Language"></div>
@@ -78,10 +79,11 @@
 			<!-- messages.js doldurur (data/messages.json); 3'ten az mesaj varsa gizli kalır -->
 			<div class="messages" id="messages" role="region" data-i18n-aria-label="messages.title" aria-label="Messages" hidden>
 				<h3 class="messages-title" data-i18n="messages.title"></h3>
-				<figure class="message-card">
-					<blockquote id="message-text"></blockquote>
-					<figcaption id="message-nick" class="muted"></figcaption>
-				</figure>
+				<div class="message-row">
+					<button type="button" class="message-arrow" data-message-step="-1" data-i18n-aria-label="messages.prev" aria-label="Previous message">‹</button>
+					<div class="message-card" id="message-card"></div>
+					<button type="button" class="message-arrow" data-message-step="1" data-i18n-aria-label="messages.next" aria-label="Next message">›</button>
+				</div>
 				<div class="message-dots" id="message-dots"></div>
 			</div>
 		</div>
@@ -222,8 +224,8 @@
 		</div>
 	</section>
 
-	<!-- FEEDBACK: feedback.js yönetir -->
-	<section id="feedback" class="section">
+	<!-- CONTACT: feedback.js yönetir -->
+	<section id="contact" class="section">
 		<div class="container">
 			<h2 data-i18n="feedback.title"></h2>
 

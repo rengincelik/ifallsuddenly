@@ -14,6 +14,7 @@ export default {
     about: "Hakkımda",
     narcolepsy: "Narkolepsi",
     test: "Test",
+    contact: "İletişim",
   },
 
   lang: { label: "Dil" },
@@ -269,7 +270,7 @@ export default {
   },
 
   feedback: {
-    title: "Geri bildirim",
+    title: "İletişim",
     question: "Bu sayfa faydalı oldu mu?",
     yes: "Evet, faydalı",
     no: "Hayır, faydalı değil",
@@ -297,7 +298,7 @@ export default {
     empty: "Önce bir mesaj yaz.",
   },
 
-  messages: { title: "Gelen mesajlar" },
+  messages: { title: "Gelen mesajlar", prev: "Önceki mesaj", next: "Sonraki mesaj" },
 
   footer: {
 	  role: "Designed & developed by Rengin Çelik",

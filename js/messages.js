@@ -18,30 +18,48 @@ export async function initMessages() {
 	if (items.length < MIN_COUNT) return;
 
 	const box = document.getElementById("messages");
-	const text = document.getElementById("message-text");
-	const nick = document.getElementById("message-nick");
+	const card = document.getElementById("message-card");
 	const dots = document.getElementById("message-dots");
 	const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 	let index = 0;
 	let timer = null;
 	let stopped = reduceMotion; // noktaya tıklayınca otomatik dönüş durur
 
+	// Tüm mesajlar üst üste durur: kutu en uzun mesaja göre boyanır, sayfa her geçişte oynamaz
+	const slides = items.map((item) => {
+		const figure = document.createElement("figure");
+		const quote = document.createElement("blockquote");
+		quote.textContent = item.text;
+		const caption = document.createElement("figcaption");
+		caption.className = "muted";
+		caption.textContent = item.nick ? `— ${item.nick}` : "";
+		figure.append(quote, caption);
+		card.appendChild(figure);
+		return figure;
+	});
+
+	// Elle geçiş (ok ya da nokta) otomatik dönüşü durdurur
+	function go(i) {
+		stopped = true;
+		pause();
+		show((i + items.length) % items.length);
+	}
+
 	const buttons = items.map((_, i) => {
 		const b = document.createElement("button");
 		b.type = "button";
-		b.addEventListener("click", () => {
-			stopped = true;
-			pause();
-			show(i);
-		});
+		b.addEventListener("click", () => go(i));
 		dots.appendChild(b);
 		return b;
 	});
 
+	box.querySelectorAll("[data-message-step]").forEach((b) => {
+		b.addEventListener("click", () => go(index + Number(b.dataset.messageStep)));
+	});
+
 	function show(i) {
 		index = i;
-		text.textContent = items[i].text;
-		nick.textContent = items[i].nick ? `— ${items[i].nick}` : "";
+		slides.forEach((f, n) => f.classList.toggle("is-active", n === i));
 		buttons.forEach((b, n) => b.setAttribute("aria-current", String(n === i)));
 	}
 
