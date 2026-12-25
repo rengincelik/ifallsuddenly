@@ -1,6 +1,0 @@
-[
-  { "text": "Test mesajı 1: Kısa bir örnek.", "nick": "test" },
-  { "text": "Test mesajı 2: Bu isimsiz bir örnek." },
-  { "text": "Test mesajı 3: Biraz daha uzun bir örnek. Kutunun iki üç satırlık bir mesajda nasıl göründüğünü ve yazıların düzgün kayıp kaymadığını denemek için.", "nick": "deneme" },
-  { "text": "Test mesajı 4: Son örnek.", "nick": "nick" }
-]
