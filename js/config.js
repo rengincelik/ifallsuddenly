@@ -75,7 +75,7 @@ export const DEFAULT_TEST = "sns";
 
 // Geri bildirim formu (Web3Forms). Access key gizli bilgi değildir, sayfada görünmek üzere tasarlanmıştır.
 export const FEEDBACK = {
-	accessKey: "", // web3forms.com'dan ifallsuddenly@gmail.com ile alınan anahtar
+	accessKey: "90ada4aa-1a5b-4359-ae64-119ea734eeff", // web3forms.com'dan ifallsuddenly@gmail.com ile alınan anahtar
 };
 
 export const STATS = {
