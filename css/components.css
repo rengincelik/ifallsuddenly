@@ -473,8 +473,7 @@ sup { line-height: 0; }
 .feedback-form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .feedback-form legend { padding: 0; margin-bottom: .5rem; }
 .feedback-form textarea,
-.feedback-form input[type="text"],
-.feedback-form input[type="email"] {
+.feedback-form input[type="text"] {
 	width: 100%;
 	font: inherit;
 	color: var(--text);
@@ -500,8 +499,8 @@ sup { line-height: 0; }
 .chip input:checked + span { background: var(--accent-soft); border-color: var(--accent-strong); }
 .chip input:focus-visible + span { outline: 3px solid var(--accent-strong); outline-offset: 2px; }
 
-.check { display: flex; gap: .5rem; align-items: flex-start; font-size: .95rem; }
-.check input { margin-top: .4rem; }
+.feedback-form h3 { text-align: center; }
+#message-form { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
 .hp { position: absolute; left: -9999px; }
 
 /* ===== Gelen mesajlar ===== */

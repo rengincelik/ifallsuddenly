@@ -1,4 +1,4 @@
-// Geri bildirim: 👍/👎 oyu (Worker) ve özel mesaj (Web3Forms → e-posta).
+// Geri bildirim: 👍/👎 oyu (Worker), sayfa yorumu ve mesaj formu (Web3Forms → e-posta).
 import { FEEDBACK } from "./config.js";
 import { t, onLangChange } from "./i18n.js";
 import { sendVote } from "./stats.js";
@@ -52,36 +52,23 @@ function initVote() {
 	}));
 }
 
-function initForm() {
-	const form = document.getElementById("feedback-form");
+// İki formun ortak gönderimi. build(data) null dönerse gönderilmez.
+function initForm(id, emptyKey, build) {
+	const form = document.getElementById(id);
 	if (!FEEDBACK.accessKey) return;
 	form.hidden = false;
 
-	const setStatus = statusLine(document.getElementById("feedback-status"));
+	const setStatus = statusLine(form.querySelector("[data-status]"));
 	const submit = form.querySelector('[type="submit"]');
 
 	form.addEventListener("submit", async (event) => {
 		event.preventDefault();
 		const data = new FormData(form);
-		const tags = data.getAll("tag").join(", ");
-		const message = data.get("message").trim();
-		if (!tags && !message) {
-			setStatus("feedback.empty");
+		const fields = build(data);
+		if (!fields) {
+			setStatus(emptyKey);
 			return;
 		}
-
-		const email = data.get("email").trim();
-		const body = {
-			access_key: FEEDBACK.accessKey,
-			subject: "I Fall Suddenly: yeni geri bildirim",
-			from_name: "I Fall Suddenly",
-			message: message || "-",
-			etiketler: tags || "-",
-			nick: data.get("nick").trim() || "-",
-			yayinlanabilir: data.has("publish") ? "evet" : "hayır",
-			botcheck: data.has("botcheck"),
-		};
-		if (email) body.email = email; // cevap adresi olarak kullanılır
 
 		submit.disabled = true;
 		setStatus("feedback.sending");
@@ -89,7 +76,12 @@ function initForm() {
 			const res = await fetch(ENDPOINT, {
 				method: "POST",
 				headers: { "Content-Type": "application/json", Accept: "application/json" },
-				body: JSON.stringify(body),
+				body: JSON.stringify({
+					access_key: FEEDBACK.accessKey,
+					from_name: "I Fall Suddenly",
+					botcheck: data.has("botcheck"),
+					...fields,
+				}),
 			});
 			const out = await res.json();
 			if (!res.ok || !out.success) throw new Error(out.message || `HTTP ${res.status}`);
@@ -104,7 +96,32 @@ function initForm() {
 	});
 }
 
+// Sayfa hakkında geri bildirim (her zaman özel)
+const pageFeedback = (data) => {
+	const tags = data.getAll("tag").join(", ");
+	const message = data.get("message").trim();
+	if (!tags && !message) return null;
+	return {
+		subject: "I Fall Suddenly: sayfa geri bildirimi",
+		message: message || "-",
+		etiketler: tags || "-",
+	};
+};
+
+// Mesaj: konu satırı özel mi yayınlanabilir mi gösterir
+const note = (data) => {
+	const message = data.get("message").trim();
+	if (!message) return null;
+	const isPublic = data.get("visibility") === "public";
+	return {
+		subject: `I Fall Suddenly: ${isPublic ? "SİTE mesajı (yayınlanabilir)" : "ÖZEL mesaj"}`,
+		message,
+		nick: data.get("nick").trim() || "-",
+	};
+};
+
 export function initFeedback() {
 	initVote();
-	initForm();
+	initForm("feedback-form", "feedback.empty", pageFeedback);
+	initForm("message-form", "note.empty", note);
 }

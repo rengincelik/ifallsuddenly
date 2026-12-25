@@ -236,7 +236,7 @@
 				<p class="muted" id="vote-status" role="status"></p>
 			</div>
 
-			<!-- config.js > FEEDBACK.accessKey boşsa form gizli kalır, yalnızca e-posta linki görünür -->
+			<!-- config.js > FEEDBACK.accessKey boşsa iki form da gizli kalır -->
 			<form class="feedback-form" id="feedback-form" hidden>
 				<fieldset>
 					<legend data-i18n="feedback.tagsLabel"></legend>
@@ -251,23 +251,38 @@
 				<label for="fb-message" data-i18n="feedback.message"></label>
 				<textarea id="fb-message" name="message" rows="4" maxlength="1000"></textarea>
 
-				<label for="fb-nick" data-i18n="feedback.nick"></label>
-				<input id="fb-nick" name="nick" type="text" maxlength="30" autocomplete="off">
-
-				<label for="fb-email" data-i18n="feedback.email"></label>
-				<input id="fb-email" name="email" type="email" autocomplete="email">
-
-				<label class="check"><input type="checkbox" name="publish"><span data-i18n="feedback.publish"></span></label>
-
 				<!-- bot tuzağı: insanlar görmez -->
 				<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
 				<p class="muted tip" data-i18n="feedback.privacy"></p>
 				<button type="submit" class="btn" data-i18n="feedback.send"></button>
-				<p id="feedback-status" role="status"></p>
+				<p role="status" data-status></p>
 			</form>
 
-			<p class="muted"><span data-i18n="feedback.mail"></span> <a href="mailto:ifallsuddenly@gmail.com">ifallsuddenly@gmail.com</a></p>
+			<!-- Siteye / bana mesaj. Hiçbir mesaj kendiliğinden yayınlanmaz. -->
+			<form class="feedback-form" id="message-form" hidden>
+				<h3 data-i18n="note.title"></h3>
+
+				<label for="note-name" data-i18n="note.name"></label>
+				<input id="note-name" name="nick" type="text" maxlength="30" autocomplete="off">
+
+				<label for="note-message" data-i18n="note.message"></label>
+				<textarea id="note-message" name="message" rows="4" maxlength="300" required></textarea>
+
+				<fieldset>
+					<legend data-i18n="note.visibility"></legend>
+					<div class="chips">
+						<label class="chip"><input type="radio" name="visibility" value="ozel" checked><span data-i18n="note.private"></span></label>
+						<label class="chip"><input type="radio" name="visibility" value="public"><span data-i18n="note.public"></span></label>
+					</div>
+				</fieldset>
+
+				<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+				<p class="muted tip" data-i18n="note.privacy"></p>
+				<button type="submit" class="btn" data-i18n="feedback.send"></button>
+				<p role="status" data-status></p>
+			</form>
 		</div>
 	</section>
 </main>

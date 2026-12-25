@@ -6,7 +6,7 @@ export const AUTHOR = {
   links: [
     { label: "GitHub", url: "https://github.com/rengincelik" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/rengincelik/" },
-    { label: "Email", url: "mailto:rengin.celik97@gmail.com" },
+    { label: "Email", url: "mailto:ifallsuddenly@gmail.com" },
   ],
 };
 
