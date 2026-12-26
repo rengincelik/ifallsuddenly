@@ -1,11 +1,14 @@
 
 // Sayaç Worker'ı (Cloudflare Workers + D1).
-// Yalnızca views ve test sayaçlarını saklar.
+// views, test ve ifade sayaçlarını, bir de "Herkes" seçilen mesajları saklar.
 //
 // GET  /tally            → { views, tests, byTest }
 // POST /tally/view       → views +1
 // POST /tally/test/<id>  → test_<id> +1
 // POST /tally/reaction/<id> → reaction_<id> +1
+// GET  /messages          → onaylı mesajlar
+// POST /messages          → onay bekleyen mesaj ekler
+// GET  /admin             → onay sayfası (ADMIN_KEY secret'ı ile)
 //
 // IP, ziyaretçi kimliği, cevap veya dil D1 veritabanına kaydedilmez.
 // Origin kontrolü bir güvenlik duvarı değil, temel bir CORS filtresidir.
@@ -63,6 +66,34 @@ async function totals(db, incrementName) {
   return out;
 }
 
+import { handleAdmin } from "./admin.js";
+
+async function addMessage(request, db) {
+  let data;
+  try {
+    data = await request.json();
+  } catch {
+    return [{ error: "bad request" }, 400];
+  }
+  const text = typeof data?.message === "string" ? data.message.trim() : "";
+  const nick = typeof data?.nick === "string" ? data.nick.trim() : "";
+  if (!text || text.length > 300 || nick.length > 30) {
+    return [{ error: "bad request" }, 400];
+  }
+  // Onay kuyruğu sınırsız büyümesin
+  const pending = await db
+    .prepare("SELECT COUNT(*) AS n FROM messages WHERE approved = 0")
+    .first("n");
+  if (pending >= 200) {
+    return [{ error: "queue full" }, 503];
+  }
+  await db
+    .prepare("INSERT INTO messages (text, nick) VALUES (?1, ?2)")
+    .bind(text, nick)
+    .run();
+  return [{ success: true }, 201];
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -72,6 +103,16 @@ export default {
       .split(",")
       .map((s) => s.trim())
       .filter(Boolean);
+
+    // Onay sayfası Worker'ın kendi adresinde çalışır, CORS gerekmez
+    if (url.pathname === "/admin" || url.pathname.startsWith("/admin/")) {
+      try {
+        return await handleAdmin(request, env, url);
+      } catch (err) {
+        console.error(err);
+        return json({ error: "server error" }, 500);
+      }
+    }
 
     const originOk = origin !== null && allowed.includes(origin);
 
@@ -101,6 +142,30 @@ export default {
     try {
       if (request.method === "GET" && path === "/tally") {
         return json(await totals(env.DB), 200, cors);
+      }
+
+      if (path === "/messages" && request.method === "GET") {
+        const { results } = await env.DB
+          .prepare("SELECT text, nick FROM messages WHERE approved = 1 ORDER BY id DESC LIMIT 20")
+          .all();
+        return json(results, 200, cors);
+      }
+
+      if (path === "/messages" && request.method === "POST") {
+        if (!originOk) {
+          return json({ error: "forbidden" }, 403, cors);
+        }
+        if (!/^application\/json(?:\s*;|$)/i.test(request.headers.get("Content-Type") || "")) {
+          return json({ error: "unsupported media type" }, 415, cors);
+        }
+        const { success } = await env.TALLY_LIMITER.limit({
+          key: request.headers.get("CF-Connecting-IP") || "unknown",
+        });
+        if (!success) {
+          return json({ error: "rate limit exceeded" }, 429, { ...cors, "Retry-After": "60" });
+        }
+        const [body, status] = await addMessage(request, env.DB);
+        return json(body, status, cors);
       }
 
       if (request.method === "POST" && path.startsWith("/tally/")) {

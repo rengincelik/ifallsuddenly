@@ -21,6 +21,18 @@ Cloudflare Workers + D1. Görüntülenme sayısını ve her test için tamamlanm
 npx wrangler d1 execute narkolepsi-tally --remote --command="SELECT * FROM counters"
 ```
 
+## Mesaj onayı
+
+Sitede "Herkes" seçilen mesajlar `messages` tablosuna onay bekliyor olarak girer. Kurulum (bir kez):
+
+```bash
+npx wrangler d1 execute narkolepsi-tally --remote --file=schema.sql
+npx wrangler secret put ADMIN_KEY   # uzun, başka yerde kullanmadığın bir şifre
+npx wrangler deploy
+```
+
+Onay sayfası: `https://<worker-adresi>/admin`
+
 ## İlk kurulum (hesap açma dahil)
 
 1. **Cloudflare hesabı aç**: https://dash.cloudflare.com/sign-up (ücretsiz plan yeterli, kart istemez). E-postanı doğrula.
