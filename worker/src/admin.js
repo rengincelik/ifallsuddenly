@@ -1,6 +1,7 @@
 // Mesaj onay sayfası. Şifre `ADMIN_KEY` secret'ında durur:  npx wrangler secret put ADMIN_KEY
 //   GET  /admin                                  → sayfa
 //   GET  /admin/messages                         → tüm mesajlar
+//   GET  /admin/counters                         → ifade, görüntülenme ve test sayıları
 //   POST /admin/messages/<id>/approve|hide|delete
 
 const PAGE = `<!doctype html>
@@ -17,6 +18,9 @@ const PAGE = `<!doctype html>
   article p { margin: 0 0 .5rem; white-space: pre-wrap; }
   small { display: block; margin-bottom: .5rem; opacity: .7; }
   button { margin-right: .5rem; }
+  table { border-collapse: collapse; width: 100%; }
+  td { border-bottom: 1px solid #8886; padding: .3rem 0; }
+  td + td { text-align: right; }
 </style>
 <h1>Mesaj onayı</h1>
 <form id="login">
@@ -24,13 +28,24 @@ const PAGE = `<!doctype html>
   <button>Aç</button>
 </form>
 <p id="status"></p>
+<section id="stats" hidden>
+  <h2>Sayılar</h2>
+  <table id="counts"></table>
+  <h2>Mesajlar</h2>
+</section>
 <div id="list"></div>
 <script>
 const $ = (id) => document.getElementById(id);
 let key = "";
 
+const LABELS = {
+  reaction_up: "👍 Faydalı", reaction_down: "👎 Faydasız", reaction_simple: "✨ Sade",
+  reaction_clear: "💡 Anlaşılır", reaction_cluttered: "🌀 Karışık", reaction_long: "📜 Uzun",
+  views: "Görüntülenme", test_sns: "Tamamlanan SNS testi", test_ess: "Tamamlanan ESS testi",
+};
+
 async function api(path, method = "GET") {
-  const res = await fetch("/admin/messages" + path, { method, headers: { Authorization: "Bearer " + key } });
+  const res = await fetch("/admin" + path, { method, headers: { Authorization: "Bearer " + key } });
   if (!res.ok) throw new Error(res.status === 401 ? "Şifre yanlış" : "Hata " + res.status);
   return res.json();
 }
@@ -41,8 +56,19 @@ function el(tag, text) {
   return node;
 }
 
+async function loadCounts() {
+  const counts = await api("/counters");
+  $("counts").replaceChildren(...Object.entries(LABELS).map(([name, label]) => {
+    const row = document.createElement("tr");
+    row.append(el("td", label), el("td", String(counts[name] ?? 0)));
+    return row;
+  }));
+  $("stats").hidden = false;
+}
+
 async function load() {
-  const items = await api("");
+  await loadCounts();
+  const items = await api("/messages");
   $("status").textContent = items.length ? "" : "Mesaj yok.";
   $("list").replaceChildren(...items.map((m) => {
     const card = document.createElement("article");
@@ -51,7 +77,7 @@ async function load() {
       const b = el("button", label);
       b.onclick = () => {
         if (action === "delete" && !confirm("Silinsin mi?")) return;
-        api("/" + m.id + "/" + action, "POST").then(load).catch(fail);
+        api("/messages/" + m.id + "/" + action, "POST").then(load).catch(fail);
       };
       card.append(b);
     }
@@ -116,6 +142,11 @@ export async function handleAdmin(request, env, url) {
       .prepare("SELECT id, text, nick, approved, created FROM messages ORDER BY approved, id DESC LIMIT 300")
       .all();
     return reply(results);
+  }
+
+  if (request.method === "GET" && path === "/admin/counters") {
+    const { results } = await env.DB.prepare("SELECT name, n FROM counters").all();
+    return reply(Object.fromEntries(results.map((r) => [r.name, r.n])));
   }
 
   const match = path.match(/^\/admin\/messages\/(\d+)\/(approve|hide|delete)$/);
