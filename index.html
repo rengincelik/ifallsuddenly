@@ -33,10 +33,11 @@
 		<a href="#home" class="brand" data-i18n="site.name"></a>
 		<nav class="site-nav" data-i18n-aria-label="nav.aria" aria-label="Main menu">
 			<a href="#home" data-i18n="nav.home"></a>
-			<a href="#about" data-i18n="nav.about"></a>
 			<a href="#narcolepsy" data-i18n="nav.narcolepsy"></a>
+			<a href="#beyond" data-i18n="nav.beyond"></a>
 			<a href="#test" data-i18n="nav.test"></a>
-			<a href="#contact" data-i18n="nav.contact"></a>
+			<a href="#about" data-i18n="nav.about"></a>
+			<a href="#feedback" data-i18n="nav.contact"></a>
 		</nav>
 		<div class="header-tools">
 			<div class="lang-list" id="lang-list" role="group" data-i18n-aria-label="lang.label" aria-label="Language"></div>
@@ -76,7 +77,7 @@
 					<span class="stat-label" data-i18n="home.tests"></span>
 				</div>
 			</div>
-			<!-- messages.js doldurur (data/messages.json); 3'ten az mesaj varsa gizli kalır -->
+			<!-- messages.js doldurur (Worker: onaylı mesajlar); mesaj yoksa gizli kalır -->
 			<div class="messages" id="messages" role="region" data-i18n-aria-label="messages.title" aria-label="Messages" hidden>
 				<h3 class="messages-title" data-i18n="messages.title"></h3>
 				<div class="message-row">
@@ -86,30 +87,6 @@
 				</div>
 				<div class="message-dots" id="message-dots"></div>
 			</div>
-		</div>
-	</section>
-	
-	<!-- ABOUT -->
-	<section id="about" class="section">
-		<div class="container">
-			<div class="scroll-box" id="about-scroll-box" data-rich-block="about" tabindex="0" role="region" data-i18n-aria-label="nav.about" aria-label="About me">
-				<h2 class="lead" data-i18n="about.lead"></h2>
-				<p class="big" data-i18n-rich="about.big"></p>
-				<p data-i18n-rich="about.p1" ></p>
-				<p data-i18n-rich="about.p2"></p>
-				<p data-i18n-rich="about.p3"></p>
-				<p data-i18n-rich="about.p4"></p>
-				<p data-i18n-rich="about.p5"></p>
-				<p data-i18n-rich="about.p6"></p>
-				<p data-i18n-rich="about.p7"></p>
-				<div class="refs" data-refs hidden></div>
-			</div>
-			<button type="button" class="btn btn-ghost scroll-toggle"
-					data-scroll-toggle="about-scroll-box"
-					aria-controls="about-scroll-box"
-					aria-expanded="false"
-					hidden></button>
-			
 		</div>
 	</section>
 	
@@ -146,20 +123,14 @@
 				<p class="symptoms-lead" hidden></p>
 				<ol class="symptom-flow" data-symptom-list></ol>
 				<p class="symptoms-note muted" hidden></p>
-			</div>
-			
-			<!-- Belirtilerin nedeni: açılır kartlar (richtext.js, narcolepsy.why) -->
-			<div class="info-block" data-rich-block="symptom-why">
-				<h3 data-i18n="narcolepsy.why.title"></h3>
-				<div class="info-cards" data-i18n-rich-cards="narcolepsy.why.cards"></div>
 				<details class="refs-details">
 					<summary data-i18n-rich="refs.prompt"></summary>
 					<div class="refs" data-refs hidden></div>
 				</details>
 			</div>
-
+			
 			<div class="scroll-box" id="narcolepsy-scroll-box" data-rich-block="narcolepsy" tabindex="0" role="region" aria-labelledby="narcolepsy-title">
-				<div data-i18n-rich-list="narcolepsy.body"></div>
+				<div class="info-cards" data-i18n-rich-list="narcolepsy.body" data-rich-cards></div>
 				<details class="refs-details">
 					<summary data-i18n-rich="refs.prompt"></summary>
 					<div class="refs" data-refs hidden></div>
@@ -175,15 +146,22 @@
 	
 	<!-- UYKUDAN FAZLASI -->
 	<section id="beyond" class="section">
-		<div class="container" data-rich-block="beyond">
-			<h2 data-i18n="narcolepsy.beyond.title"></h2>
-			<p data-i18n-rich="narcolepsy.beyond.lead"></p>
-			<div class="info-cards" data-i18n-rich-cards="narcolepsy.beyond.cards"></div>
-			<p class="muted" data-i18n="narcolepsy.beyond.note"></p>
-			<details class="refs-details">
-				<summary data-i18n-rich="refs.prompt"></summary>
-				<div class="refs" data-refs hidden></div>
-			</details>
+		<div class="container">
+			<h2 id="beyond-title" data-i18n="narcolepsy.beyond.title"></h2>
+			<div class="scroll-box" id="beyond-scroll-box" data-rich-block="beyond" tabindex="0" role="region" aria-labelledby="beyond-title">
+				<p data-i18n-rich="narcolepsy.beyond.lead"></p>
+				<div class="info-cards" data-i18n-rich-cards="narcolepsy.beyond.cards"></div>
+				<p class="muted" data-i18n="narcolepsy.beyond.note"></p>
+				<details class="refs-details">
+					<summary data-i18n-rich="refs.prompt"></summary>
+					<div class="refs" data-refs hidden></div>
+				</details>
+			</div>
+			<button type="button" class="btn btn-ghost scroll-toggle"
+					data-scroll-toggle="beyond-scroll-box"
+					aria-controls="beyond-scroll-box"
+					aria-expanded="false"
+					hidden></button>
 		</div>
 	</section>
 
@@ -248,8 +226,32 @@
 		</div>
 	</section>
 
+	<!-- ABOUT -->
+	<section id="about" class="section">
+		<div class="container">
+			<div class="scroll-box" id="about-scroll-box" data-rich-block="about" tabindex="0" role="region" data-i18n-aria-label="nav.about" aria-label="About me">
+				<h2 class="lead" data-i18n="about.lead"></h2>
+				<p class="big" data-i18n-rich="about.big"></p>
+				<p data-i18n-rich="about.p1" ></p>
+				<p data-i18n-rich="about.p2"></p>
+				<p data-i18n-rich="about.p3"></p>
+				<p data-i18n-rich="about.p4"></p>
+				<p data-i18n-rich="about.p5"></p>
+				<p data-i18n-rich="about.p6"></p>
+				<p data-i18n-rich="about.p7"></p>
+				<div class="refs" data-refs hidden></div>
+			</div>
+			<button type="button" class="btn btn-ghost scroll-toggle"
+					data-scroll-toggle="about-scroll-box"
+					aria-controls="about-scroll-box"
+					aria-expanded="false"
+					hidden></button>
+			
+		</div>
+	</section>
+	
 	<!-- CONTACT: feedback.js yönetir -->
-	<section id="contact" class="section">
+	<section id="feedback" class="section">
 		<div class="container">
 			<h2 data-i18n="feedback.title"></h2>
 

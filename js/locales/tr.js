@@ -13,8 +13,9 @@ export default {
     home: "Ana sayfa",
     about: "Hakkımda",
     narcolepsy: "Narkolepsi",
+    beyond: "Uykudan fazlası",
     test: "Test",
-    contact: "İletişim",
+    contact: "Feedback",
   },
 
   lang: { label: "Dil" },
@@ -69,51 +70,6 @@ export default {
 			"Narkolepsi, beynin uyku-uyanıklık döngüsünü düzgün düzenleyememesine bağlı, kronik nörolojik bir aşırı uykululuk hastalığıdır.[@scammell2015][@bassetti2021] Genellikle ergenlikte ya da genç yetişkinlikte başlar ve ömür boyu sürer.[@dauvilliers2007]",
 			"Kataplektik narkolepsi dünyada yetişkinlerin yaklaşık %0,02'sini, yani yaklaşık 2.000 kişide 1'ini etkiler.[@dauvilliers2007] Belirtiler çoğu zaman narkolepsi olarak tanınmaz ve çalışmalar tanıya kadar geçen ortalama sürenin 15 yıla kadar çıkabildiğini bildirir.[@thorpy2014]",
 		],
-
-		why: {
-			title: "Belirtiler neden oluyor?",
-			cards: [
-				{
-					title: "Aşırı gündüz uykululuğu",
-					body: [
-						"Sağlıklı beyin uyanıklığı saatlerce tek parça tutabilir. Oreksin eksik olunca tutamaz ve uyku gün içine sızar. Bu \"biraz yorgunum\" demek değildir. Bazı kişiler alışılmış işlere farkında olmadan devam eder (otomatik davranış).[@statpearls][@ninds]",
-					],
-				},
-				{
-					title: "Bölünmüş gece uykusu",
-					body: [
-						"Aynı dengesizlik gece ters yönde işler: beyin uykuda da uzun kalamaz ve sık uyanır. Yani sorun yalnızca çok uyumak değil, uyku ile uyanıklığın sınırlarının karışmasıdır.[@ninds][@mahoney2019]",
-					],
-				},
-				{
-					title: "Katapleksi",
-					body: [
-						"Kahkaha ya da öfke gibi güçlü bir duygu beynin duygu merkezini (amigdala) harekete geçirir. Normalde oreksin, rüya uykusundaki kas felcinin araya girmesini engeller. Eksik olunca bilinç açıkken kaslar aniden gevşer.[@statpearls]",
-					],
-				},
-				{
-					title: "Uyku felci (karabasan)",
-					body: [
-						"Rüya (REM) uykusunda rüyalarımızı yaşamayalım diye kaslar geçici olarak felçlidir. Uyanırken ya da dalarken bu felç sürerse zihin uyanık, beden hareketsiz kalır. Narkolepsisi olmayanlarda da olabilir.[@statpearls]",
-					],
-				},
-				{
-					title: "Halüsinasyonlar",
-					body: [
-						"Rüya uyanıklığa karışır, bu yüzden yaşananlar çok gerçek hissedilir. Uykuya dalarken (hipnagojik) ya da uyanırken (hipnopompik) olabilir ve yalnızca görüntü değildir.[@ninds][@msd][@patientinfo]",
-						"İşitsel: biri adını sesleniyor, ayak sesi, kapı ya da telefon sesi.",
-						"Dokunsal: biri dokunuyor, yatağa oturuyor ya da üstüne bastırıyor gibi.",
-						"Hareket ve varlık hissi: düşme ya da süzülme, odada biri var duygusu.",
-					],
-				},
-				{
-					title: "Zaman algısı (araştırılıyor)",
-					body: [
-						"17 narkolepsi hastasıyla yapılan küçük bir çalışmada, kısa süreleri tahmin etme sonuçları daha değişken çıkmıştır. Dikkati sürdürmedeki güçlükle ilgili olabileceği düşünülüyor.[@poryazova2013]",
-					],
-				},
-			],
-		},
 
 		beyond: {
 			title: "Uykudan fazlası",
@@ -178,6 +134,7 @@ export default {
 		},
 
 		symptoms: {
+			whyLabel: "Neden oluyor?",
 			title: "Narkolepsinin 5 temel belirtisi",
 			lead: "Narkolepside belirtiler genellikle beş başlıkta toplanır. Hepsi her kişide görülmez ve ortaya çıkış sırası değişebilir. Aşağıdaki akış, belirtilerin günün hangi anında kendini gösterebildiğini özetler.",
 			items: [
@@ -186,30 +143,48 @@ export default {
 					when: "Gün boyu",
 					title: "Aşırı gündüz uykululuğu",
 					body: "Yeterince uyunsa bile gün boyu süren uyku hali ve karşı konulması zor ani uyku atakları.",
+					why: [
+						"Sağlıklı beyin uyanıklığı saatlerce tek parça tutabilir. Oreksin eksik olunca tutamaz ve uyku gün içine sızar. Bu \"biraz yorgunum\" demek değildir. Bazı kişiler alışılmış işlere farkında olmadan devam eder (otomatik davranış).[@statpearls][@ninds]",
+					],
 				},
 				{
 					image: "assets/symptoms/cataplexy.svg",
 					when: "Duygu anında",
 					title: "Katapleksi",
 					body: "Kahkaha gibi duygularla ani kas gücü kaybı. Kişi bu sırada bilinçlidir.",
+					why: [
+						"Kahkaha ya da öfke gibi güçlü bir duygu beynin duygu merkezini (amigdala) harekete geçirir. Normalde oreksin, rüya uykusundaki kas felcinin araya girmesini engeller. Eksik olunca bilinç açıkken kaslar aniden gevşer.[@statpearls]",
+					],
 				},
 				{
 					image: "assets/symptoms/hallucinations.svg",
 					when: "Uyku geçişlerinde",
 					title: "Halüsinasyonlar",
 					body: "Uykuya dalarken ya da uyanırken yaşanan canlı, çoğu zaman korkutucu görüntü, ses ve dokunma hissi.",
+					why: [
+						"Rüya uyanıklığa karışır, bu yüzden yaşananlar çok gerçek hissedilir. Uykuya dalarken (hipnagojik) ya da uyanırken (hipnopompik) olabilir ve yalnızca görüntü değildir.[@ninds][@msd][@patientinfo]",
+						"İşitsel: biri adını sesleniyor, ayak sesi, kapı ya da telefon sesi.",
+						"Dokunsal: biri dokunuyor, yatağa oturuyor ya da üstüne bastırıyor gibi.",
+						"Hareket ve varlık hissi: düşme ya da süzülme, odada biri var duygusu.",
+					],
 				},
 				{
 					image: "assets/symptoms/sleep-paralysis.svg",
 					when: "Uyku geçişlerinde",
 					title: "Uyku felci",
 					body: "Zihin uyanıkken kısa süreliğine hareket edememe ve konuşamama.",
+					why: [
+						"Rüya (REM) uykusunda rüyalarımızı yaşamayalım diye kaslar geçici olarak felçlidir. Uyanırken ya da dalarken bu felç sürerse zihin uyanık, beden hareketsiz kalır. Narkolepsisi olmayanlarda da olabilir.[@statpearls]",
+					],
 				},
 				{
 					image: "assets/symptoms/dns.svg",
 					when: "Gece",
 					title: "Bölünmüş gece uykusu",
 					body: "Gece boyunca sık uyanmalar ve hafif, kesintili uyku.",
+					why: [
+						"Aynı dengesizlik gece ters yönde işler: beyin uykuda da uzun kalamaz ve sık uyanır. Yani sorun yalnızca çok uyumak değil, uyku ile uyanıklığın sınırlarının karışmasıdır.[@ninds][@mahoney2019]",
+					],
 				},
 			],
 			note: "Bu belirtilerden birinin görülmesi narkolepsi olduğu anlamına gelmez; uyku felci ve halüsinasyonlar narkolepsisi olmayan kişilerde de zaman zaman olabilir. Bu sitedeki testler tanı koymaz. Belirtiler günlük yaşamı etkiliyorsa bir uyku uzmanına başvurmak gerekir.",
@@ -377,7 +352,7 @@ export default {
   },
 
   feedback: {
-    title: "İletişim",
+    title: "Feedback",
     reactTitle: "İfade bırak",
     reactions: { up: "Faydalı", down: "Faydasız", simple: "Sade", clear: "Anlaşılır", cluttered: "Karışık", long: "Uzun" },
     thanks: "Teşekkürler!",
@@ -395,7 +370,7 @@ export default {
     visibility: "Kimler görsün?",
     private: "🔒 Sadece yazar",
     public: "🌍 Herkes",
-    privacy: "Lütfen sağlık bilgisi ya da kişisel bilgi yazma. Mesajın Web3Forms servisi üzerinden bana iletilir. “Herkes” mesajları onaydan sonra sitede görünür.",
+    privacy: "Lütfen sağlık bilgisi ya da kişisel bilgi yazma. Mesajın Web3Forms servisi üzerinden bana iletilir. “Herkes” mesajları ayrıca saklanır ve onaydan sonra sitede görünür.",
     empty: "Önce bir mesaj yaz.",
   },
 

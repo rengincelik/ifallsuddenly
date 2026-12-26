@@ -35,7 +35,7 @@ The website includes:
   - `GET /tally`, `POST /tally/view`, `POST /tally/test/<id>`
   - origin allow-list (CORS), JSON content-type check, per-IP rate limit on writes (30 requests/minute)
   - atomic upserts (`INSERT … ON CONFLICT DO UPDATE`)
-- **Privacy by design** — answers and scores stay in the browser's memory and are never sent anywhere. The API stores only anonymous counters.
+- **Privacy by design** — answers and scores stay in the browser's memory and are never sent anywhere. The API stores anonymous counters and, if a visitor chooses to share one publicly, their message and nickname.
 - **Light/dark themes and responsive layout** in plain CSS.
 
 To run locally, serve the folder with a static server (ES modules do not load from `file://`):

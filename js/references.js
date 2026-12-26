@@ -149,10 +149,6 @@ export const REFERENCES = {
     text: "Patient.info. Hypnagogic hallucinations.",
     url: "https://patient.info/doctor/history-examination/hypnagogic-hallucinations",
   },
-  poryazova2013: {
-    text: "Poryazova, R., Mensen, A., Bislimi, F., Huegli, G., Baumann, C. R., & Khatami, R. (2013). Time perception in narcolepsy in comparison to patients with Parkinson's disease and healthy controls: an exploratory study. Journal of Sleep Research.",
-    url: "https://doi.org/10.1111/jsr.12069",
-  },
   saper2010: {
     text: "Saper, C. B., Fuller, P. M., Pedersen, N. P., Lu, J., & Scammell, T. E. (2010). Sleep state switching. Neuron, 68(6), 1023-1042.",
     url: "https://doi.org/10.1016/j.neuron.2010.11.032",

@@ -8,6 +8,7 @@
 //   image: görsel yolu (ör. "assets/symptoms/eds.webp"). Yoksa ya da dosya yüklenemezse yer tutucu görünür.
 //   alt:   görselin açıklaması (yer tutucu süs olduğu için ekran okuyucudan gizlenir). Süs görseli için "" ver.
 import { t, get, onLangChange } from "./i18n.js";
+import { appendRich, renderRefs, onCiteClick } from "./richtext.js";
 
 // Görsel boyutu (oran 4:3). CSS'teki .symptom-media aspect-ratio ile aynı olmalı, sayfa kaymasını önler.
 const IMG_W = 400;
@@ -77,6 +78,20 @@ function setOptional(el, path) {
 	el.hidden = !has;
 }
 
+// Kartın içindeki açılır "Neden oluyor?" kısmı. [@kaynak] işaretleri desteklenir.
+function why(paragraphs, cited) {
+	const details = document.createElement("details");
+	details.className = "symptom-why";
+	const summary = document.createElement("summary");
+	summary.textContent = t("narcolepsy.symptoms.whyLabel");
+	details.append(summary, ...paragraphs.map((text) => {
+		const p = document.createElement("p");
+		appendRich(p, text, cited, "symptoms");
+		return p;
+	}));
+	return details;
+}
+
 export function initSymptoms() {
 	const root = document.getElementById("symptoms");
 	if (!root) return;
@@ -86,7 +101,10 @@ export function initSymptoms() {
 	const list = root.querySelector("[data-symptom-list]");
 	const note = root.querySelector(".symptoms-note");
 
+	root.addEventListener("click", onCiteClick);
+
 	const render = () => {
+		const cited = new Map(); // kartlardaki kaynak numaraları ortak
 		const items = get("narcolepsy.symptoms.items");
 		if (!Array.isArray(items) || !items.length) {
 			root.hidden = true;
@@ -108,9 +126,13 @@ export function initSymptoms() {
 				li.append(media(item));
 				if (item.when) li.append(node("span", "symptom-when", item.when));
 				li.append(node("h4", "symptom-title", item.title), node("p", "symptom-body", item.body));
+				if (Array.isArray(item.why) && item.why.length) li.append(why(item.why, cited));
 				return li;
 			})
 		);
+		renderRefs(root, "symptoms", cited);
+		const prompt = root.querySelector(".refs-details > summary");
+		if (prompt) prompt.textContent = t("refs.prompt");
 	};
 
 	render();

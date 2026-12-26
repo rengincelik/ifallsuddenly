@@ -1,21 +1,21 @@
-// Ana sayfadaki dönen mesaj kutusu. Mesajlar data/messages.json'dan elle yönetilir:
-//   [ { "text": "Mesaj", "nick": "isteğe bağlı" }, ... ]
+// Ana sayfadaki dönen mesaj kutusu. Yalnızca Worker'ın /admin sayfasından onaylanan mesajlar gelir.
+import { STATS } from "./config.js";
 import { t, onLangChange } from "./i18n.js";
 
 const INTERVAL = 5000;
-const MIN_COUNT = 3; // daha azında aynı mesaj dönüp durur, kutu gizli kalır
 
 export async function initMessages() {
 	let items;
 	try {
-		const res = await fetch("data/messages.json", { cache: "no-cache" });
+		const res = await fetch(`${STATS.workerUrl}/messages`, { cache: "no-store" });
 		if (!res.ok) throw new Error(`HTTP ${res.status}`);
 		items = (await res.json()).filter((m) => typeof m?.text === "string" && m.text.trim());
 	} catch (err) {
 		console.warn("Mesajlar alınamadı:", err.message);
 		return;
 	}
-	if (items.length < MIN_COUNT) return;
+	if (!items.length) return;
+	const single = items.length === 1; // tek mesajda ok, nokta ve dönüş yok
 
 	const box = document.getElementById("messages");
 	const card = document.getElementById("message-card");
@@ -23,7 +23,7 @@ export async function initMessages() {
 	const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 	let index = 0;
 	let timer = null;
-	let stopped = reduceMotion; // noktaya tıklayınca otomatik dönüş durur
+	let stopped = reduceMotion || single; // noktaya tıklayınca otomatik dönüş durur
 
 	// Tüm mesajlar üst üste durur: kutu en uzun mesaja göre boyanır, sayfa her geçişte oynamaz
 	const slides = items.map((item) => {
@@ -82,6 +82,9 @@ export async function initMessages() {
 	box.addEventListener("focusin", pause);
 	box.addEventListener("focusout", play);
 	onLangChange(label);
+
+	dots.hidden = single;
+	box.querySelectorAll("[data-message-step]").forEach((b) => { b.hidden = single; });
 
 	show(0);
 	label();

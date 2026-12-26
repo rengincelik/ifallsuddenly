@@ -15,7 +15,7 @@ import { t, get, onLangChange } from "./i18n.js";
 const TOKEN = /\[@([\w-]+)\]/g;
 const SAFE_URL = /^https?:\/\//i;
 
-function appendRich(el, text, cited, blockId) {
+export function appendRich(el, text, cited, blockId) {
   let last = 0;
   for (const m of String(text).matchAll(TOKEN)) {
     if (m.index > last) el.append(text.slice(last, m.index));
@@ -72,7 +72,7 @@ function scrollToHeading(block, toc, node) {
 		block.scrollTop - toc.offsetHeight - 8;
 	block.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
 }
-function renderRefs(block, blockId, cited) {
+export function renderRefs(block, blockId, cited) {
   const box = block.querySelector("[data-refs]");
   if (!box) return;
 
@@ -143,24 +143,43 @@ function renderBlock(block) {
 		const items = get(el.dataset.i18nRichList);
 		const nodes = (Array.isArray(items) ? items : []).map((item) => {
 			const isHeading = /^##\s+/.test(item);
+			const asCards = el.hasAttribute("data-rich-cards");
 			const node = document.createElement(isHeading ? "h3" : "p");
 			const text = isHeading ? item.replace(/^##\s+/, "") : item;
 			appendRich(node, text, cited, blockId);
-			if (isHeading) {
+			if (isHeading && !asCards) { // kartlarda başlık şeridine gerek yok
 				node.id = `${blockId}-s${headings.length + 1}`;
 				// Etiket: başlık metni, varsa [@alıntı] işaretleri atılmış hâliyle
 				headings.push({ node, label: text.replace(TOKEN, "").trim() });
 			}
 			return node;
 		});
-		el.replaceChildren(...nodes);
+		if (!el.hasAttribute("data-rich-cards")) {
+			el.replaceChildren(...nodes);
+			return;
+		}
+		// Her "## " başlığı ve altındaki paragraflar bir açılır kart olur
+		let card = null;
+		el.replaceChildren();
+		for (const node of nodes) {
+			if (node.tagName === "H3") {
+				card = document.createElement("details");
+				card.className = "info-card";
+				const summary = document.createElement("summary");
+				summary.textContent = node.textContent;
+				card.appendChild(summary);
+				el.appendChild(card);
+			} else {
+				(card ?? el).appendChild(node);
+			}
+		}
 	});
 
 	renderRefs(block, blockId, cited);
 	buildToc(block, headings);
 }
 // Numaraya tıklayınca sayfa adresi değişmeden kutu içinde kaynağa kaydırır
-function onCiteClick(e) {
+export function onCiteClick(e) {
   const a = e.target.closest("a.cite");
   if (!a) return;
   e.preventDefault();

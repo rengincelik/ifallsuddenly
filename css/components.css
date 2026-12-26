@@ -408,8 +408,8 @@ sup { line-height: 0; }
 }
 
 /* Açılır bilgi kartları (belirtilerin nedeni, uykudan fazlası) */
-.info-block { margin-block: 2rem; }
 .info-cards { display: grid; gap: .5rem; margin-block: 1rem; }
+.scroll-box .info-card > summary { font-size: 1.05rem; }
 .info-card { border: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: .75rem; padding: 0 1rem; }
 .info-card > summary { cursor: pointer; padding: .75rem 0; font-weight: 600; }
 .info-card > p { margin-block: 0 .75rem; }
@@ -575,3 +575,42 @@ sup { line-height: 0; }
 	background: var(--border);
 }
 .message-dots button[aria-current="true"]::before { background: var(--accent-strong); }
+
+.message-dots button[aria-current="true"]::before { background: var(--accent-strong); }
+
+/* Mobil ve tablet: görsel küçük, metnin yanında. Kartlar kısalır. */
+@media (max-width: 63.99rem) {
+	.symptom {
+		display: grid;
+		grid-template-columns: 4.5rem minmax(0, 1fr);
+		column-gap: .8rem;
+		align-content: start;
+		padding: .75rem .8rem;
+	}
+	.symptom > * { grid-column: 2; justify-self: start; }
+	.symptom > .symptom-media {
+		grid-column: 1;
+		grid-row: 1 / span 3;
+		width: 100%;
+		aspect-ratio: 1;
+		margin: 0;
+	}
+	.symptom-title { font-size: 1rem; margin-bottom: .2rem; }
+	.symptom-body { font-size: .9rem; line-height: 1.45; }
+	.symptom-when { margin-bottom: .3rem; font-size: .75rem; }
+	.symptom-flow { gap: .65rem; }
+}
+
+/* Belirti kartının içindeki "Neden oluyor?" */
+.symptom-flow { align-items: start; }
+.symptom-why { margin-top: .6rem; font-size: .9rem; line-height: 1.5; }
+.symptom-why > summary { cursor: pointer; font-weight: 600; color: var(--accent-strong); }
+.symptom-why > p { margin: .5rem 0 0; color: var(--muted); }
+.symptom > .symptom-why { justify-self: stretch; }
+@media (max-width: 63.99rem) {
+	.symptom > .symptom-why { grid-column: 1 / -1; }
+}
+
+/* Açılır kartlı kutular biraz daha yüksek, kartlar görünsün */
+#narcolepsy-scroll-box, #beyond-scroll-box { max-height: 26rem; }
+#narcolepsy-scroll-box.is-expanded, #beyond-scroll-box.is-expanded { max-height: 70vh; }

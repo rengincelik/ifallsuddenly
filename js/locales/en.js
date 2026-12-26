@@ -13,8 +13,9 @@ export default {
     home: "Home",
     about: "About me",
     narcolepsy: "Narcolepsy",
+    beyond: "Beyond sleep",
     test: "Test",
-    contact: "Contact",
+    contact: "Feedback",
   },
 
   lang: { label: "Language" },
@@ -59,51 +60,6 @@ export default {
 			"Narcolepsy is a chronic neurological disorder of hypersomnolence in which the brain cannot properly regulate the sleep-wake cycle.[@scammell2015][@bassetti2021] It usually begins in the teenage years or young adulthood and stays for life.[@dauvilliers2007]",
 			"Narcolepsy with cataplexy affects roughly 0.02% of adults worldwide, about 1 in 2,000.[@dauvilliers2007] Symptoms are often not recognized as narcolepsy, and studies report an average delay of up to 15 years before the diagnosis is made.[@thorpy2014]",
 		],
-
-		why: {
-			title: "Why do the symptoms happen?",
-			cards: [
-				{
-					title: "Excessive daytime sleepiness",
-					body: [
-						"A healthy brain can stay awake for hours in one stretch. Without orexin it cannot, and sleep leaks into the day. This is not being \"a bit tired\". Some people also carry on with familiar tasks without being aware of it (automatic behaviour).[@statpearls][@ninds]",
-					],
-				},
-				{
-					title: "Disrupted nighttime sleep",
-					body: [
-						"The same instability works the other way at night: the brain cannot stay asleep for long either and wakes up often. The problem is not simply sleeping too much; the boundaries between sleep and wake are blurred.[@ninds][@mahoney2019]",
-					],
-				},
-				{
-					title: "Cataplexy",
-					body: [
-						"A strong emotion such as laughter or anger activates the emotion centre of the brain (the amygdala). Orexin normally keeps the muscle paralysis of dream sleep from breaking in. Without it, muscles suddenly go slack while you stay aware.[@statpearls]",
-					],
-				},
-				{
-					title: "Sleep paralysis",
-					body: [
-						"In dream (REM) sleep the muscles are temporarily paralysed so that we do not act out our dreams. If this lasts while you are waking up or falling asleep, the mind is awake and the body cannot move. It also happens to people without narcolepsy.[@statpearls]",
-					],
-				},
-				{
-					title: "Hallucinations",
-					body: [
-						"Dreaming mixes into wakefulness, so what happens feels very real. It can happen while falling asleep (hypnagogic) or waking up (hypnopompic), and it is not only visual.[@ninds][@msd][@patientinfo]",
-						"Sounds: someone calling your name, footsteps, a door or a phone.",
-						"Touch: someone touching you, sitting on the bed or pressing down on you.",
-						"Movement and presence: falling or floating, or the feeling that someone is in the room.",
-					],
-				},
-				{
-					title: "Sense of time (being studied)",
-					body: [
-						"In a small study with 17 people with narcolepsy, their estimates of short time intervals varied more. This may be linked to difficulty sustaining attention.[@poryazova2013]",
-					],
-				},
-			],
-		},
 
 		beyond: {
 			title: "Beyond sleep",
@@ -168,6 +124,7 @@ export default {
 		},
 
 		symptoms: {
+			whyLabel: "Why does it happen?",
 			title: "The 5 main symptoms of narcolepsy",
 			lead: "Symptoms usually fall into five groups. Not everyone has all of them, and the order they appear in can vary. The flow below shows when in the day each one can show up.",
 			items: [
@@ -176,30 +133,48 @@ export default {
 					when: "All day",
 					title: "Excessive daytime sleepiness",
 					body: "Heavy sleepiness through the day even after enough sleep, with sudden sleep attacks that are hard to resist.",
+					why: [
+						"A healthy brain can stay awake for hours in one stretch. Without orexin it cannot, and sleep leaks into the day. This is not being \"a bit tired\". Some people also carry on with familiar tasks without being aware of it (automatic behaviour).[@statpearls][@ninds]",
+					],
 				},
 				{
 					image: "assets/symptoms/cataplexy.svg",
 					when: "Strong emotions",
 					title: "Cataplexy",
 					body: "Sudden loss of muscle strength triggered by emotions like laughter, while you stay awake and aware.",
+					why: [
+						"A strong emotion such as laughter or anger activates the emotion centre of the brain (the amygdala). Orexin normally keeps the muscle paralysis of dream sleep from breaking in. Without it, muscles suddenly go slack while you stay aware.[@statpearls]",
+					],
 				},
 				{
 					image: "assets/symptoms/hallucinations.svg",
 					when: "Sleep transitions",
 					title: "Hallucinations",
 					body: "Vivid, often frightening sights, sounds or touch sensations as you fall asleep or wake up.",
+					why: [
+						"Dreaming mixes into wakefulness, so what happens feels very real. It can happen while falling asleep (hypnagogic) or waking up (hypnopompic), and it is not only visual.[@ninds][@msd][@patientinfo]",
+						"Sounds: someone calling your name, footsteps, a door or a phone.",
+						"Touch: someone touching you, sitting on the bed or pressing down on you.",
+						"Movement and presence: falling or floating, or the feeling that someone is in the room.",
+					],
 				},
 				{
 					image: "assets/symptoms/sleep-paralysis.svg",
 					when: "Sleep transitions",
 					title: "Sleep paralysis",
 					body: "Briefly being unable to move or speak while your mind is awake.",
+					why: [
+						"In dream (REM) sleep the muscles are temporarily paralysed so that we do not act out our dreams. If this lasts while you are waking up or falling asleep, the mind is awake and the body cannot move. It also happens to people without narcolepsy.[@statpearls]",
+					],
 				},
 				{
 					image: "assets/symptoms/dns.svg",
 					when: "At night",
 					title: "Disrupted nighttime sleep",
 					body: "Frequent awakenings and light, fragmented sleep during the night.",
+					why: [
+						"The same instability works the other way at night: the brain cannot stay asleep for long either and wakes up often. The problem is not simply sleeping too much; the boundaries between sleep and wake are blurred.[@ninds][@mahoney2019]",
+					],
 				},
 			],
 			note: "Having one of these symptoms does not mean a person has narcolepsy; sleep paralysis and hallucinations can also happen from time to time in people without it. The tests on this site do not diagnose. If symptoms affect daily life, it is worth seeing a sleep specialist.",
@@ -367,7 +342,7 @@ export default {
   },
 
   feedback: {
-    title: "Contact",
+    title: "Feedback",
     reactTitle: "Leave a reaction",
     reactions: { up: "Helpful", down: "Not helpful", simple: "Simple", clear: "Clear", cluttered: "Cluttered", long: "Long" },
     thanks: "Thank you!",
@@ -385,7 +360,7 @@ export default {
     visibility: "Who can see it?",
     private: "🔒 Just author",
     public: "🌍 Everyone",
-    privacy: "Please do not include health or personal information. Your message reaches me through Web3Forms. “Everyone” messages appear on the site after approval.",
+    privacy: "Please do not include health or personal information. Your message reaches me through Web3Forms. “Everyone” messages are also stored and appear on the site after approval.",
     empty: "Write a message first.",
   },
 

@@ -1,5 +1,6 @@
-// İletişim: tek seçimlik ifade (Worker sayacı) ve mesaj formu (Web3Forms → e-posta).
-import { FEEDBACK } from "./config.js";
+// Geri bildirim: tek seçimlik ifade (Worker sayacı) ve mesaj formu (Web3Forms → e-posta).
+// "Herkes" mesajları ayrıca Worker'a onay bekliyor olarak kaydedilir.
+import { FEEDBACK, STATS } from "./config.js";
 import { t, onLangChange } from "./i18n.js";
 import { sendReaction } from "./stats.js";
 
@@ -72,31 +73,44 @@ function initForm() {
 
 		submit.disabled = true;
 		setStatus("feedback.sending");
-		try {
-			const res = await fetch(ENDPOINT, {
-				method: "POST",
-				headers: { "Content-Type": "application/json", Accept: "application/json" },
-				body: JSON.stringify({
-					access_key: FEEDBACK.accessKey,
-					from_name: "I Fall Suddenly",
-					botcheck: data.has("botcheck"),
-					// Konu satırı özel mi yayınlanabilir mi gösterir
-					subject: `I Fall Suddenly: ${isPublic ? "SİTE mesajı (yayınlanabilir)" : "ÖZEL mesaj"}`,
-					message,
-					nick: data.get("nick").trim() || "-",
-				}),
-			});
-			const out = await res.json();
-			if (!res.ok || !out.success) throw new Error(out.message || `HTTP ${res.status}`);
+		const nick = data.get("nick").trim();
+		const botcheck = data.has("botcheck");
+		const sends = [
+			post(ENDPOINT, {
+				access_key: FEEDBACK.accessKey,
+				from_name: "I Fall Suddenly",
+				botcheck,
+				// Konu satırı özel mi yayınlanabilir mi gösterir
+				subject: `I Fall Suddenly: ${isPublic ? "SİTE mesajı (onay bekliyor)" : "ÖZEL mesaj"}`,
+				message,
+				nick: nick || "-",
+			}),
+		];
+		// Özel mesajlar Worker'a hiç gitmez
+		if (isPublic && !botcheck) sends.push(post(`${STATS.workerUrl}/messages`, { message, nick }));
+
+		const results = await Promise.allSettled(sends);
+		results.filter((r) => r.status === "rejected")
+			.forEach((r) => console.warn("Mesaj gönderilemedi:", r.reason.message));
+		// Herkese açık mesajda asıl yer onay listesi, özel mesajda e-posta
+		if (results[results.length - 1].status === "fulfilled") {
 			form.reset();
 			setStatus("feedback.sent");
-		} catch (err) {
-			console.warn("Mesaj gönderilemedi:", err.message);
+		} else {
 			setStatus("feedback.error");
-		} finally {
-			submit.disabled = false;
 		}
+		submit.disabled = false;
 	});
+}
+
+async function post(url, body) {
+	const res = await fetch(url, {
+		method: "POST",
+		headers: { "Content-Type": "application/json", Accept: "application/json" },
+		body: JSON.stringify(body),
+	});
+	const out = await res.json();
+	if (!res.ok || !out.success) throw new Error(out.message || out.error || `HTTP ${res.status}`);
 }
 
 export function initFeedback() {

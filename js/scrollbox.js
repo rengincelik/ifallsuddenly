@@ -49,6 +49,8 @@ export function initScrollBoxes() {
 			childList: true,
 			subtree: true,
 			characterData: true,
+			attributes: true,
+			attributeFilter: ["open"],
 		});
 
 		states.push(updateButton);
