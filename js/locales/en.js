@@ -60,6 +60,113 @@ export default {
 			"Narcolepsy with cataplexy affects roughly 0.02% of adults worldwide, about 1 in 2,000.[@dauvilliers2007] Symptoms are often not recognized as narcolepsy, and studies report an average delay of up to 15 years before the diagnosis is made.[@thorpy2014]",
 		],
 
+		why: {
+			title: "Why do the symptoms happen?",
+			cards: [
+				{
+					title: "Excessive daytime sleepiness",
+					body: [
+						"A healthy brain can stay awake for hours in one stretch. Without orexin it cannot, and sleep leaks into the day. This is not being \"a bit tired\". Some people also carry on with familiar tasks without being aware of it (automatic behaviour).[@statpearls][@ninds]",
+					],
+				},
+				{
+					title: "Disrupted nighttime sleep",
+					body: [
+						"The same instability works the other way at night: the brain cannot stay asleep for long either and wakes up often. The problem is not simply sleeping too much; the boundaries between sleep and wake are blurred.[@ninds][@mahoney2019]",
+					],
+				},
+				{
+					title: "Cataplexy",
+					body: [
+						"A strong emotion such as laughter or anger activates the emotion centre of the brain (the amygdala). Orexin normally keeps the muscle paralysis of dream sleep from breaking in. Without it, muscles suddenly go slack while you stay aware.[@statpearls]",
+					],
+				},
+				{
+					title: "Sleep paralysis",
+					body: [
+						"In dream (REM) sleep the muscles are temporarily paralysed so that we do not act out our dreams. If this lasts while you are waking up or falling asleep, the mind is awake and the body cannot move. It also happens to people without narcolepsy.[@statpearls]",
+					],
+				},
+				{
+					title: "Hallucinations",
+					body: [
+						"Dreaming mixes into wakefulness, so what happens feels very real. It can happen while falling asleep (hypnagogic) or waking up (hypnopompic), and it is not only visual.[@ninds][@msd][@patientinfo]",
+						"Sounds: someone calling your name, footsteps, a door or a phone.",
+						"Touch: someone touching you, sitting on the bed or pressing down on you.",
+						"Movement and presence: falling or floating, or the feeling that someone is in the room.",
+					],
+				},
+				{
+					title: "Sense of time (being studied)",
+					body: [
+						"In a small study with 17 people with narcolepsy, their estimates of short time intervals varied more. This may be linked to difficulty sustaining attention.[@poryazova2013]",
+					],
+				},
+			],
+		},
+
+		beyond: {
+			title: "Beyond sleep",
+			lead: "Orexin does more than keep us awake. It also plays a part in heart rate, blood pressure, appetite, energy use and body temperature. So narcolepsy, especially Type 1, is more than sleep. Not everyone experiences what is listed below.[@mahler2014]",
+			cards: [
+				{
+					title: "The sleep-wake stabiliser",
+					body: [
+						"Two groups of brain cells, one promoting wakefulness and one promoting sleep, suppress each other like a seesaw. Orexin holds the seesaw in place. Without it, switches between sleep and wake become sudden and frequent.[@saper2010]",
+					],
+				},
+				{
+					title: "Other brain chemicals",
+					body: [
+						"Orexin neurons excite areas that use serotonin, noradrenaline, dopamine, histamine and acetylcholine.[@schone2017]",
+					],
+				},
+				{
+					title: "Mood and depression",
+					body: [
+						"Orexin is also linked to motivation, reward and the stress response, mostly shown in animal studies.[@mahler2014] Depression or depressive symptoms are common in narcolepsy: about one in three people in a meta-analysis of 31 studies.[@li2021] Orexin deficiency alone cannot be named as the cause. If you have been feeling low for a long time, tell your doctor; it can be treated.",
+					],
+				},
+				{
+					title: "Body temperature at night",
+					body: [
+						"In healthy sleep, core body temperature falls. In a small 2016 study, people with Type 1 narcolepsy had a higher core temperature in the first part of the night and lower skin temperature on hands and feet at night.[@vanderheide2016]",
+					],
+				},
+				{
+					title: "Getting up to pee at night",
+					body: [
+						"The body normally makes less urine during sleep.[@song2024] Broken sleep may affect this rhythm. Bladder complaints are reported more often in Type 1 narcolepsy,[@barateau2019] but we found no study measuring night-time urine production in narcolepsy. Frequent night-time urination can have other causes (diabetes, sleep apnea, urinary problems, medicines), so ask a doctor.",
+					],
+				},
+				{
+					title: "Heart and blood vessels",
+					body: [
+						"Blood pressure normally drops during sleep. In Type 1 narcolepsy this drop is more often reduced.[@jennum2021] In large insurance data, stroke and heart failure were more frequent in people with narcolepsy.[@benjoseph2023] This is an association: how much comes from orexin and how much from other conditions and medicines is not clear.",
+					],
+				},
+				{
+					title: "Weight and metabolism",
+					body: [
+						"In Type 1 narcolepsy, weight gain is possible without eating more, and obesity is more common.[@straat2020] The gain can be most marked around the start of the disease. The reason is not fully known.[@dhafar2022]",
+					],
+				},
+				{
+					title: "Automatic body functions",
+					body: [
+						"In a study of 92 people with Type 1 narcolepsy who were not on medication, complaints about digestion, bladder, blood pressure, body temperature, eyes and sexual function were reported more often than in the comparison group.[@barateau2019]",
+					],
+				},
+				{
+					title: "Gut bacteria (being studied)",
+					body: [
+						"Some small studies found differences in the gut bacteria of people with Type 1 narcolepsy. Whether this is a cause or a result is unknown.[@zhang2021]",
+					],
+				},
+			],
+			note: "It is a good idea to have your blood pressure, weight, blood sugar and blood fats checked regularly. Tell your doctor about any new complaint. This text is not a diagnosis or treatment advice.",
+		},
+
 		symptoms: {
 			title: "The 5 main symptoms of narcolepsy",
 			lead: "Symptoms usually fall into five groups. Not everyone has all of them, and the order they appear in can vary. The flow below shows when in the day each one can show up.",
@@ -80,7 +187,7 @@ export default {
 					image: "assets/symptoms/hallucinations.svg",
 					when: "Sleep transitions",
 					title: "Hallucinations",
-					body: "Vivid, often frightening images or sounds as you fall asleep or wake up.",
+					body: "Vivid, often frightening sights, sounds or touch sensations as you fall asleep or wake up.",
 				},
 				{
 					image: "assets/symptoms/sleep-paralysis.svg",

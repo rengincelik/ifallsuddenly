@@ -7,6 +7,7 @@
 //   [data-rich-block="id"]          kutu (scroll-box)
 //     [data-i18n-rich="anahtar"]    tek metin (dil dosyasında string)
 //     [data-i18n-rich-list="anahtar"]  paragraf listesi (dil dosyasında dizi)
+//     [data-i18n-rich-cards="anahtar"] açılır kartlar (dil dosyasında [{ title, body: [] }])
 //     [data-refs]                   kaynak listesi alanı
 import { REFERENCES } from "./references.js";
 import { t, get, onLangChange } from "./i18n.js";
@@ -115,10 +116,27 @@ function renderBlock(block) {
 	const cited = new Map();
 	const headings = [];
 
-	block.querySelectorAll("[data-i18n-rich], [data-i18n-rich-list]").forEach((el) => {
+	block.querySelectorAll("[data-i18n-rich], [data-i18n-rich-list], [data-i18n-rich-cards]").forEach((el) => {
 		if (el.dataset.i18nRich) {
 			el.replaceChildren();
 			appendRich(el, t(el.dataset.i18nRich), cited, blockId);
+			return;
+		}
+
+		if (el.dataset.i18nRichCards) {
+			const cards = get(el.dataset.i18nRichCards);
+			el.replaceChildren(...(Array.isArray(cards) ? cards : []).map((card) => {
+				const details = document.createElement("details");
+				details.className = "info-card";
+				const summary = document.createElement("summary");
+				summary.textContent = card.title;
+				details.append(summary, ...card.body.map((text) => {
+					const p = document.createElement("p");
+					appendRich(p, text, cited, blockId);
+					return p;
+				}));
+				return details;
+			}));
 			return;
 		}
 

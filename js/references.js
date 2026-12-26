@@ -109,4 +109,76 @@ export const REFERENCES = {
     text: "Thorpy, M. J., & Krieger, A. C. (2014). Delayed diagnosis of narcolepsy: characterization and impact. Sleep Medicine, 15(5), 502-507.",
     url: "https://doi.org/10.1016/j.sleep.2014.01.015",
   },
+  barateau2019: {
+    text: "Barateau, L., Chenini, S., Evangelista, E., Jaussent, I., Lopez, R., et al. (2019). Clinical autonomic dysfunction in narcolepsy type 1. Sleep, 42(12), zsz187.",
+    url: "https://doi.org/10.1093/sleep/zsz187",
+  },
+  benjoseph2023: {
+    text: "Ben-Joseph, R. H., Saad, R., Black, J., Dabrowski, E. C., Taylor, B., Gallucci, S., & Somers, V. K. (2023). Cardiovascular burden of narcolepsy disease (CV-BOND): a real-world evidence study. Sleep, 46(10), zsad161.",
+    url: "https://doi.org/10.1093/sleep/zsad161",
+  },
+  dhafar2022: {
+    text: "Dhafar, H. O., & BaHammam, A. S. (2022). Body weight and metabolic rate changes in narcolepsy: current knowledge and future directions. Metabolites, 12(11), 1120.",
+    url: "https://doi.org/10.3390/metabo12111120",
+  },
+  jennum2021: {
+    text: "Jennum, P. J., Plazzi, G., Silvani, A., Surkin, L. A., & Dauvilliers, Y. (2021). Cardiovascular disorders in narcolepsy: review of associations and determinants. Sleep Medicine Reviews, 58, 101440.",
+    url: "https://doi.org/10.1016/j.smrv.2021.101440",
+  },
+  li2021: {
+    text: "Li, X., Sanford, L. D., Zong, Q., et al. (2021). Prevalence of depression or depressive symptoms in patients with narcolepsy: a systematic review and meta-analysis. Neuropsychology Review, 31, 89-102.",
+    url: "https://doi.org/10.1007/s11065-020-09443-7",
+  },
+  mahler2014: {
+    text: "Mahler, S. V., Moorman, D. E., Smith, R. J., James, M. H., & Aston-Jones, G. (2014). Motivational activation: a unifying hypothesis of orexin/hypocretin function. Nature Neuroscience, 17(10), 1298-1303.",
+    url: "https://doi.org/10.1038/nn.3810",
+  },
+  mahoney2019: {
+    text: "Mahoney, C. E., Cogswell, A., Koralnik, I. J., & Scammell, T. E. (2019). The neurobiological basis of narcolepsy. Nature Reviews Neuroscience, 20(2), 83-93.",
+    url: "https://doi.org/10.1038/s41583-018-0097-x",
+  },
+  msd: {
+    text: "MSD Manual Professional Edition. Narcolepsy.",
+    url: "https://www.msdmanuals.com/professional/neurologic-disorders/sleep-and-wakefulness-disorders/narcolepsy",
+  },
+  ninds: {
+    text: "National Institute of Neurological Disorders and Stroke. Narcolepsy.",
+    url: "https://www.ninds.nih.gov/health-information/disorders/narcolepsy",
+  },
+  patientinfo: {
+    text: "Patient.info. Hypnagogic hallucinations.",
+    url: "https://patient.info/doctor/history-examination/hypnagogic-hallucinations",
+  },
+  poryazova2013: {
+    text: "Poryazova, R., Mensen, A., Bislimi, F., Huegli, G., Baumann, C. R., & Khatami, R. (2013). Time perception in narcolepsy in comparison to patients with Parkinson's disease and healthy controls: an exploratory study. Journal of Sleep Research.",
+    url: "https://doi.org/10.1111/jsr.12069",
+  },
+  saper2010: {
+    text: "Saper, C. B., Fuller, P. M., Pedersen, N. P., Lu, J., & Scammell, T. E. (2010). Sleep state switching. Neuron, 68(6), 1023-1042.",
+    url: "https://doi.org/10.1016/j.neuron.2010.11.032",
+  },
+  schone2017: {
+    text: "Schöne, C., & Burdakov, D. (2017). Orexin/hypocretin and organizing principles for a diversity of wake-promoting neurons in the brain. Current Topics in Behavioral Neurosciences, 33, 51-74.",
+    url: "https://doi.org/10.1007/7854_2016_45",
+  },
+  song2024: {
+    text: "Song, Q. X., Suadicani, S. O., Negoro, H., et al. (2024). Disruption of circadian rhythm as a potential pathogenesis of nocturia. Nature Reviews Urology, 22(5), 276-293.",
+    url: "https://doi.org/10.1038/s41585-024-00961-0",
+  },
+  statpearls: {
+    text: "StatPearls [Internet]. Narcolepsy. NCBI Bookshelf.",
+    url: "https://www.ncbi.nlm.nih.gov/books/NBK459236/",
+  },
+  straat2020: {
+    text: "Straat, M. E., Schinkelshoek, M. S., Fronczek, R., Lammers, G. J., Rensen, P. C. N., & Boon, M. R. (2020). Role of brown adipose tissue in adiposity associated with narcolepsy type 1. Frontiers in Endocrinology, 11, 145.",
+    url: "https://doi.org/10.3389/fendo.2020.00145",
+  },
+  vanderheide2016: {
+    text: "van der Heide, A., Werth, E., Donjacour, C. E., Reijntjes, R. H., Lammers, G. J., Van Someren, E. J., Baumann, C. R., & Fronczek, R. (2016). Core body and skin temperature in type 1 narcolepsy in daily life. Sleep, 39(11), 1941-1949.",
+    url: "https://doi.org/10.5665/sleep.6220",
+  },
+  zhang2021: {
+    text: "Zhang, R., Gao, S., Wang, S., Zhang, J., Bai, Y., He, S., Zhao, P., & Zhang, H. (2021). Gut microbiota in patients with type 1 narcolepsy. Nature and Science of Sleep, 13, 2007-2018.",
+    url: "https://doi.org/10.2147/NSS.S330022",
+  },
 };

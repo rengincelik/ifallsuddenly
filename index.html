@@ -148,6 +148,16 @@
 				<p class="symptoms-note muted" hidden></p>
 			</div>
 			
+			<!-- Belirtilerin nedeni: açılır kartlar (richtext.js, narcolepsy.why) -->
+			<div class="info-block" data-rich-block="symptom-why">
+				<h3 data-i18n="narcolepsy.why.title"></h3>
+				<div class="info-cards" data-i18n-rich-cards="narcolepsy.why.cards"></div>
+				<details class="refs-details">
+					<summary data-i18n-rich="refs.prompt"></summary>
+					<div class="refs" data-refs hidden></div>
+				</details>
+			</div>
+
 			<div class="scroll-box" id="narcolepsy-scroll-box" data-rich-block="narcolepsy" tabindex="0" role="region" aria-labelledby="narcolepsy-title">
 				<div data-i18n-rich-list="narcolepsy.body"></div>
 				<details class="refs-details">
@@ -163,6 +173,20 @@
 		</div>
 	</section>
 	
+	<!-- UYKUDAN FAZLASI -->
+	<section id="beyond" class="section">
+		<div class="container" data-rich-block="beyond">
+			<h2 data-i18n="narcolepsy.beyond.title"></h2>
+			<p data-i18n-rich="narcolepsy.beyond.lead"></p>
+			<div class="info-cards" data-i18n-rich-cards="narcolepsy.beyond.cards"></div>
+			<p class="muted" data-i18n="narcolepsy.beyond.note"></p>
+			<details class="refs-details">
+				<summary data-i18n-rich="refs.prompt"></summary>
+				<div class="refs" data-refs hidden></div>
+			</details>
+		</div>
+	</section>
+
 	<!-- TEST -->
 	<section id="test" class="section">
 		<div class="container">

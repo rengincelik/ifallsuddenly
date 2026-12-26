@@ -407,6 +407,13 @@ sup { line-height: 0; }
 	.symptom::before { left: 1.1rem; top: -2.125rem; }
 }
 
+/* Açılır bilgi kartları (belirtilerin nedeni, uykudan fazlası) */
+.info-block { margin-block: 2rem; }
+.info-cards { display: grid; gap: .5rem; margin-block: 1rem; }
+.info-card { border: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: .75rem; padding: 0 1rem; }
+.info-card > summary { cursor: pointer; padding: .75rem 0; font-weight: 600; }
+.info-card > p { margin-block: 0 .75rem; }
+
 /* Scroll-box açma / kapama */
 .scroll-box {
 	max-height: 220px;

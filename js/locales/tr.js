@@ -70,6 +70,113 @@ export default {
 			"Kataplektik narkolepsi dünyada yetişkinlerin yaklaşık %0,02'sini, yani yaklaşık 2.000 kişide 1'ini etkiler.[@dauvilliers2007] Belirtiler çoğu zaman narkolepsi olarak tanınmaz ve çalışmalar tanıya kadar geçen ortalama sürenin 15 yıla kadar çıkabildiğini bildirir.[@thorpy2014]",
 		],
 
+		why: {
+			title: "Belirtiler neden oluyor?",
+			cards: [
+				{
+					title: "Aşırı gündüz uykululuğu",
+					body: [
+						"Sağlıklı beyin uyanıklığı saatlerce tek parça tutabilir. Oreksin eksik olunca tutamaz ve uyku gün içine sızar. Bu \"biraz yorgunum\" demek değildir. Bazı kişiler alışılmış işlere farkında olmadan devam eder (otomatik davranış).[@statpearls][@ninds]",
+					],
+				},
+				{
+					title: "Bölünmüş gece uykusu",
+					body: [
+						"Aynı dengesizlik gece ters yönde işler: beyin uykuda da uzun kalamaz ve sık uyanır. Yani sorun yalnızca çok uyumak değil, uyku ile uyanıklığın sınırlarının karışmasıdır.[@ninds][@mahoney2019]",
+					],
+				},
+				{
+					title: "Katapleksi",
+					body: [
+						"Kahkaha ya da öfke gibi güçlü bir duygu beynin duygu merkezini (amigdala) harekete geçirir. Normalde oreksin, rüya uykusundaki kas felcinin araya girmesini engeller. Eksik olunca bilinç açıkken kaslar aniden gevşer.[@statpearls]",
+					],
+				},
+				{
+					title: "Uyku felci (karabasan)",
+					body: [
+						"Rüya (REM) uykusunda rüyalarımızı yaşamayalım diye kaslar geçici olarak felçlidir. Uyanırken ya da dalarken bu felç sürerse zihin uyanık, beden hareketsiz kalır. Narkolepsisi olmayanlarda da olabilir.[@statpearls]",
+					],
+				},
+				{
+					title: "Halüsinasyonlar",
+					body: [
+						"Rüya uyanıklığa karışır, bu yüzden yaşananlar çok gerçek hissedilir. Uykuya dalarken (hipnagojik) ya da uyanırken (hipnopompik) olabilir ve yalnızca görüntü değildir.[@ninds][@msd][@patientinfo]",
+						"İşitsel: biri adını sesleniyor, ayak sesi, kapı ya da telefon sesi.",
+						"Dokunsal: biri dokunuyor, yatağa oturuyor ya da üstüne bastırıyor gibi.",
+						"Hareket ve varlık hissi: düşme ya da süzülme, odada biri var duygusu.",
+					],
+				},
+				{
+					title: "Zaman algısı (araştırılıyor)",
+					body: [
+						"17 narkolepsi hastasıyla yapılan küçük bir çalışmada, kısa süreleri tahmin etme sonuçları daha değişken çıkmıştır. Dikkati sürdürmedeki güçlükle ilgili olabileceği düşünülüyor.[@poryazova2013]",
+					],
+				},
+			],
+		},
+
+		beyond: {
+			title: "Uykudan fazlası",
+			lead: "Oreksin yalnızca uyanıklığı yönetmez. Kalp atışı, tansiyon, iştah, enerji kullanımı ve vücut ısısı gibi işlerde de payı vardır. Bu yüzden narkolepsi, özellikle Tip 1, uykudan fazlasıdır. Aşağıdakiler her hastada görülmez.[@mahler2014]",
+			cards: [
+				{
+					title: "Uyku-uyanıklık dengeleyicisi",
+					body: [
+						"Beyinde uyanıklığı ve uykuyu destekleyen iki hücre grubu, bir tahterevalli gibi birbirini baskılar. Oreksin bu tahterevalliyi yerinde tutar. Eksik olduğunda uyku ile uyanıklık arasında ani ve sık geçişler olur.[@saper2010]",
+					],
+				},
+				{
+					title: "Diğer beyin kimyasalları",
+					body: [
+						"Oreksin nöronları serotonin, noradrenalin, dopamin, histamin ve asetilkolin kullanan bölgeleri uyarır.[@schone2017]",
+					],
+				},
+				{
+					title: "Duygu durumu ve depresyon",
+					body: [
+						"Oreksin motivasyon, ödül ve stres tepkisiyle de ilişkilidir; bulguların çoğu hayvan çalışmalarındandır.[@mahler2014] Narkolepside depresyon ya da depresif belirtiler yaygındır: 31 çalışmalık bir meta-analizde yaklaşık üç kişiden biri.[@li2021] Nedeni tek başına oreksin eksikliğidir denemez. Kendini uzun süredir kötü hissediyorsan bunu doktoruna söyle; tedavi edilebilir.",
+					],
+				},
+				{
+					title: "Gece vücut ısısı",
+					body: [
+						"Sağlıklı uykuda vücudun iç ısısı düşer. 2016'daki küçük bir çalışmada Tip 1 narkolepsisi olanların gecenin ilk bölümünde iç ısısı daha yüksek, gece el-ayak cilt ısısı daha düşük ölçülmüştür.[@vanderheide2016]",
+					],
+				},
+				{
+					title: "Gece tuvalete kalkmak",
+					body: [
+						"Vücut normalde uykuda daha az idrar üretir.[@song2024] Uykunun bölünmesi bu düzeni etkileyebilir. Tip 1 narkolepside mesane yakınmaları daha sık bildirilmiştir,[@barateau2019] ancak narkolepside gece idrar üretimini ölçen bir çalışma bulamadık. Sık gece idrarının başka nedenleri de olabilir (şeker hastalığı, uyku apnesi, idrar yolu sorunları, ilaçlar); doktora danış.",
+					],
+				},
+				{
+					title: "Kalp ve damarlar",
+					body: [
+						"Tansiyon normalde uykuda düşer. Tip 1 narkolepside bu düşüşün azaldığı daha sık görülür.[@jennum2021] Büyük sigorta verilerinde narkolepsisi olanlarda inme ve kalp yetmezliği daha sık çıkmıştır.[@benjoseph2023] Bu bir ilişkidir; ne kadarının oreksinden, ne kadarının eşlik eden hastalıklardan ve ilaçlardan geldiği net değildir.",
+					],
+				},
+				{
+					title: "Kilo ve metabolizma",
+					body: [
+						"Tip 1 narkolepside fazla yemeden de kilo almak mümkündür ve obezite daha sık görülür.[@straat2020] Artış özellikle hastalığın başında belirgin olabilir. Nedeni tam bilinmiyor.[@dhafar2022]",
+					],
+				},
+				{
+					title: "İstemsiz çalışan sistemler",
+					body: [
+						"İlaç kullanmayan, Tip 1 narkolepsisi olan 92 kişiyle yapılan bir çalışmada sindirim, mesane, tansiyon, vücut ısısı, göz ve cinsel işlevle ilgili yakınmalar karşılaştırma grubuna göre daha fazla bildirilmiştir.[@barateau2019]",
+					],
+				},
+				{
+					title: "Bağırsak bakterileri (araştırılıyor)",
+					body: [
+						"Bazı küçük çalışmalar Tip 1 narkolepside bağırsak bakterilerinin farklı olduğunu bulmuştur. Bunun neden mi sonuç mu olduğu bilinmiyor.[@zhang2021]",
+					],
+				},
+			],
+			note: "Tansiyon, kilo, kan şekeri ve kan yağlarını düzenli kontrol ettirmek iyi bir fikirdir. Yeni bir yakınman varsa doktoruna söyle. Bu metin teşhis veya tedavi önerisi değildir.",
+		},
+
 		symptoms: {
 			title: "Narkolepsinin 5 temel belirtisi",
 			lead: "Narkolepside belirtiler genellikle beş başlıkta toplanır. Hepsi her kişide görülmez ve ortaya çıkış sırası değişebilir. Aşağıdaki akış, belirtilerin günün hangi anında kendini gösterebildiğini özetler.",
@@ -90,7 +197,7 @@ export default {
 					image: "assets/symptoms/hallucinations.svg",
 					when: "Uyku geçişlerinde",
 					title: "Halüsinasyonlar",
-					body: "Uykuya dalarken ya da uyanırken görülen canlı, çoğu zaman korkutucu görüntü ve sesler.",
+					body: "Uykuya dalarken ya da uyanırken yaşanan canlı, çoğu zaman korkutucu görüntü, ses ve dokunma hissi.",
 				},
 				{
 					image: "assets/symptoms/sleep-paralysis.svg",
