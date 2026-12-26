@@ -28,6 +28,7 @@
 }
 
 .header-inner {
+  max-width: 64rem; /* menü tek satıra sığsın diye .container'dan geniş */
   height: 100%;
   display: flex;
   align-items: center;
@@ -36,6 +37,7 @@
 }
 
 .brand {
+  white-space: nowrap;
   font-family: var(--font-serif);
   font-weight: 600;
   font-size: 1.15rem;
@@ -124,7 +126,9 @@
 
 /* Sayfa içeriği ortalı */
 .section .container { text-align: center; }
-.section-first { padding-top: calc(var(--header-h) + 3.5rem); }
+.section-first { padding-top: var(--header-h); }
+/* En üstteki görsel: sabit header'ın altında başlar */
+#home > .bolum-ayirici { margin: 1.5rem 0 2rem; }
 
 .lead {
   font-size: 1.55rem;
@@ -277,7 +281,7 @@
 .footer-note { max-width: 36rem; margin: 0 auto; font-size: .85rem; }
 
 /* Dar ekran: header iki satır (üstte isim + bayraklar/tema, altta menü) */
-@media (max-width: 36rem) {
+@media (max-width: 56rem) {
   :root { --header-h: 5.4rem; }
   .header-inner {
     display: grid;

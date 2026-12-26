@@ -53,6 +53,14 @@
 <main>
 	<!-- HOME -->
 	<section id="home" class="section section-first">
+		<div class="bolum-ayirici">
+			<picture>
+				<!-- Ekran genişliği 768px ve altındaysa (Mobil) bunu yükler -->
+				<source media="(max-width: 768px)" srcset="assets/timeline-mobile.png">
+				<!-- Masaüstünde veya yukarıdaki koşul tutmazsa varsayılan olarak bunu yükler -->
+				<img src="assets/timeline.png" alt="" aria-hidden="true">
+			</picture>
+		</div>
 		<div class="container hero">
 			<h1 class="hero-title" data-i18n="home.title" data-i18n-html></h1>
 			<h3 class="hero-subtitle" data-i18n="home.subtitle"></h3>
@@ -89,19 +97,6 @@
 			</div>
 		</div>
 	</section>
-	
-	<!-- timeline-image -->
-	<section id="timeline" >
-		<div class="bolum-ayirici">
-			<picture>
-				<!-- Ekran genişliği 768px ve altındaysa (Mobil) bunu yükler -->
-				<source media="(max-width: 768px)" srcset="assets/timeline-mobile.png">
-				<!-- Masaüstünde veya yukarıdaki koşul tutmazsa varsayılan olarak bunu yükler -->
-				<img src="assets/timeline.png" alt="" aria-hidden="true" loading="lazy">
-			</picture>
-		</div>
-	</section>
-
 	
 	<!-- NARCOLEPSY -->
 	<section id="narcolepsy" class="section">

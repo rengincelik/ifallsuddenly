@@ -386,7 +386,7 @@ sup { line-height: 0; }
 .symptoms:not([hidden]) + .scroll-box { margin-top: 2.5rem; }
 
 /* Masaüstü: 5 sütun, yatay akış. .scroll-box gibi .container'dan taşarak ortalanır. */
-@media (min-width: 64rem) {
+@media (min-width: 75rem) {
 	.symptom-flow {
 		--flow-w: clamp(56rem, 90vw, 80rem);
 		width: var(--flow-w);
@@ -579,7 +579,7 @@ sup { line-height: 0; }
 .message-dots button[aria-current="true"]::before { background: var(--accent-strong); }
 
 /* Mobil ve tablet: görsel küçük, metnin yanında. Kartlar kısalır. */
-@media (max-width: 63.99rem) {
+@media (max-width: 74.99rem) {
 	.symptom {
 		display: grid;
 		grid-template-columns: 4.5rem minmax(0, 1fr);
@@ -607,7 +607,7 @@ sup { line-height: 0; }
 .symptom-why > summary { cursor: pointer; font-weight: 600; color: var(--accent-strong); }
 .symptom-why > p { margin: .5rem 0 0; color: var(--muted); }
 .symptom > .symptom-why { justify-self: stretch; }
-@media (max-width: 63.99rem) {
+@media (max-width: 74.99rem) {
 	.symptom > .symptom-why { grid-column: 1 / -1; }
 }
 
