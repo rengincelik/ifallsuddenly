@@ -64,6 +64,7 @@ export default {
 		beyond: {
 			title: "Beyond sleep",
 			lead: "Orexin does more than keep us awake. It also plays a part in heart rate, blood pressure, appetite, energy use and body temperature. So narcolepsy, especially Type 1, is more than sleep. Not everyone experiences what is listed below.[@mahler2014] Its effect on organs such as the heart and gut is largely indirect, through the autonomic nervous system.",
+			hint: "Tap a topic to learn more.",
 			nodes: [
 				{ id: "sleep", title: "Sleep and wake" },
 				{ id: "mood", title: "Mood" },

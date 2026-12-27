@@ -134,7 +134,12 @@ function renderMap(el, data, cited, blockId) {
 		button.type = "button";
 		button.dataset.node = node.id;
 		button.setAttribute("aria-controls", `orexin-${node.id}`);
-		button.addEventListener("click", () => show(el.dataset.selected === node.id ? "" : node.id));
+		button.style.setProperty("--i", buttons.length); // nabız sırası
+		button.addEventListener("click", () => {
+			el.dataset.touched = "1"; // ilk dokunuştan sonra nabız bir daha oynamaz
+			ring.classList.remove("is-inviting");
+			show(el.dataset.selected === node.id ? "" : node.id);
+		});
 
 		if (node.id === "hub") {
 			button.className = "orexin-hub";
@@ -171,6 +176,18 @@ function renderMap(el, data, cited, blockId) {
 
 	el.replaceChildren(ring, panels);
 	show(el.dataset.selected ?? "sleep");
+	inviteOnce(el, ring);
+}
+
+// Şema ekrana gelince yuvarlaklar sırayla bir kez nabız atar
+function inviteOnce(el, ring) {
+	if (el.dataset.touched || !("IntersectionObserver" in window)) return;
+	const observer = new IntersectionObserver(([entry]) => {
+		if (!entry.isIntersecting) return;
+		observer.disconnect();
+		if (!el.dataset.touched) ring.classList.add("is-inviting");
+	}, { threshold: 0.6 });
+	observer.observe(ring);
 }
 
 function renderBlock(block) {

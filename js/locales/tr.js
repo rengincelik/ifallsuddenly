@@ -74,6 +74,7 @@ export default {
 		beyond: {
 			title: "Uykudan fazlası",
 			lead: "Oreksin yalnızca uyanıklığı yönetmez. Kalp atışı, tansiyon, iştah, enerji kullanımı ve vücut ısısı gibi işlerde de payı vardır. Bu yüzden narkolepsi, özellikle Tip 1, uykudan fazlasıdır. Aşağıdakiler her hastada görülmez.[@mahler2014] Kalp ve sindirim gibi organlara etkisi büyük ölçüde otonom sinir sistemi üzerinden, yani dolaylıdır.",
+			hint: "Bir başlığa dokun, ayrıntısını gör.",
 			nodes: [
 				{ id: "sleep", title: "Uyku ve uyanıklık" },
 				{ id: "mood", title: "Duygu durumu" },
