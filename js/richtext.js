@@ -8,6 +8,7 @@
 //     [data-i18n-rich="anahtar"]    tek metin (dil dosyasında string)
 //     [data-i18n-rich-list="anahtar"]  paragraf listesi (dil dosyasında dizi)
 //     [data-i18n-rich-cards="anahtar"] açılır kartlar (dil dosyasında [{ title, body: [] }])
+//     [data-i18n-rich-map="anahtar"]  dairesel şema ({ nodes: [{id,title}], cards: [{node,title,body}] })
 //     [data-refs]                   kaynak listesi alanı
 import { REFERENCES } from "./references.js";
 import { t, get, onLangChange } from "./i18n.js";
@@ -111,15 +112,98 @@ export function renderRefs(block, blockId, cited) {
   box.hidden = false;
 }
 
+// Dairesel şema: ortada "hub", çevresinde düğmeler; seçilen düğümün kartları altta görünür.
+// Bütün paneller baştan yazılır (gizli), böylece kaynak numaraları sabit kalır.
+function renderMap(el, data, cited, blockId) {
+	const nodes = Array.isArray(data?.nodes) ? data.nodes : [];
+	const cards = Array.isArray(data?.cards) ? data.cards : [];
+	const ring = document.createElement("div");
+	ring.className = "orexin-ring";
+	const panels = document.createElement("div");
+	const around = nodes.filter((n) => n.id !== "hub");
+	const buttons = [];
+
+	const show = (id) => {
+		el.dataset.selected = id; // dil değişince seçim korunur
+		for (const b of buttons) b.setAttribute("aria-expanded", String(b.dataset.node === id));
+		for (const p of panels.children) p.hidden = p.dataset.node !== id;
+	};
+
+	for (const node of nodes) {
+		const button = document.createElement("button");
+		button.type = "button";
+		button.dataset.node = node.id;
+		button.setAttribute("aria-controls", `orexin-${node.id}`);
+		button.style.setProperty("--i", buttons.length); // nabız sırası
+		button.addEventListener("click", () => {
+			el.dataset.touched = "1"; // ilk dokunuştan sonra nabız bir daha oynamaz
+			ring.classList.remove("is-inviting");
+			show(el.dataset.selected === node.id ? "" : node.id);
+		});
+
+		if (node.id === "hub") {
+			button.className = "orexin-hub";
+			button.textContent = node.title;
+		} else {
+			const angle = (around.indexOf(node) / around.length) * 2 * Math.PI;
+			button.className = "orexin-item";
+			button.style.left = `${50 + 37 * Math.sin(angle)}%`;
+			button.style.top = `${50 - 39 * Math.cos(angle)}%`;
+			const img = document.createElement("img");
+			img.src = `assets/beyond/${node.id}.png`;
+			img.alt = "";
+			button.append(img, node.title);
+		}
+		buttons.push(button);
+		ring.appendChild(button);
+
+		const panel = document.createElement("div");
+		panel.className = "orexin-panel";
+		panel.id = `orexin-${node.id}`;
+		panel.dataset.node = node.id;
+		for (const card of cards.filter((c) => c.node === node.id)) {
+			const h = document.createElement("h3");
+			h.textContent = card.title;
+			panel.appendChild(h);
+			for (const text of card.body) {
+				const p = document.createElement("p");
+				appendRich(p, text, cited, blockId);
+				panel.appendChild(p);
+			}
+		}
+		panels.appendChild(panel);
+	}
+
+	el.replaceChildren(ring, panels);
+	show(el.dataset.selected ?? "sleep");
+	inviteOnce(el, ring);
+}
+
+// Şema ekrana gelince yuvarlaklar sırayla bir kez nabız atar
+function inviteOnce(el, ring) {
+	if (el.dataset.touched || !("IntersectionObserver" in window)) return;
+	const observer = new IntersectionObserver(([entry]) => {
+		if (!entry.isIntersecting) return;
+		observer.disconnect();
+		if (!el.dataset.touched) ring.classList.add("is-inviting");
+	}, { threshold: 0.6 });
+	observer.observe(ring);
+}
+
 function renderBlock(block) {
 	const blockId = block.dataset.richBlock;
 	const cited = new Map();
 	const headings = [];
 
-	block.querySelectorAll("[data-i18n-rich], [data-i18n-rich-list], [data-i18n-rich-cards]").forEach((el) => {
+	block.querySelectorAll("[data-i18n-rich], [data-i18n-rich-list], [data-i18n-rich-cards], [data-i18n-rich-map]").forEach((el) => {
 		if (el.dataset.i18nRich) {
 			el.replaceChildren();
 			appendRich(el, t(el.dataset.i18nRich), cited, blockId);
+			return;
+		}
+
+		if (el.dataset.i18nRichMap) {
+			renderMap(el, get(el.dataset.i18nRichMap), cited, blockId);
 			return;
 		}
 

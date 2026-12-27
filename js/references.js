@@ -177,4 +177,60 @@ export const REFERENCES = {
     text: "Zhang, R., Gao, S., Wang, S., Zhang, J., Bai, Y., He, S., Zhao, P., & Zhang, H. (2021). Gut microbiota in patients with type 1 narcolepsy. Nature and Science of Sleep, 13, 2007-2018.",
     url: "https://doi.org/10.2147/NSS.S330022",
   },
+  beitinger2012: {
+    text: "Beitinger, P. A., Fulda, S., Dalal, M. A., Wehrle, R., Keckeis, M., Wetter, T. C., Han, F., Pollmächer, T., & Schuld, A. (2012). Glucose tolerance in patients with narcolepsy. Sleep, 35(2), 231-236.",
+    url: "https://doi.org/10.5665/sleep.1628",
+  },
+  dauvilliers2012: {
+    text: "Dauvilliers, Y., Jaussent, I., Krams, B., Scholz, S., Lado, S., Levy, P., & Pepin, J. L. (2012). Non-dipping blood pressure profile in narcolepsy with cataplexy. PLoS ONE, 7(6), e38977.",
+    url: "https://doi.org/10.1371/journal.pone.0038977",
+  },
+  fronczek2008: {
+    text: "Fronczek, R., Overeem, S., Reijntjes, R., Lammers, G. J., van Dijk, J. G., & Pijl, H. (2008). Increased heart rate variability but normal resting metabolic rate in hypocretin/orexin-deficient human narcolepsy. Journal of Clinical Sleep Medicine, 4(3), 248-254.",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2546458",
+  },
+  hakizimana2025: {
+    text: "Hakizimana, J. C., Izabayo, P., Izukwizabigenza, Z., & Alagbonsi, A. I. (2025). Orexinergic pathway as a potential therapeutic candidate for the modulation of glucose homeostasis. Frontiers in Physiology, 16, 1659753.",
+    url: "https://doi.org/10.3389/fphys.2025.1659753",
+  },
+  harel2024: {
+    text: "Harel, B. T., Gattuso, J. J., Latzman, R. D., Maruff, P., Scammell, T. E., & Plazzi, G. (2024). The nature and magnitude of cognitive impairment in narcolepsy type 1, narcolepsy type 2, and idiopathic hypersomnia: a meta-analysis. Sleep Advances, 5(1), zpae043.",
+    url: "https://doi.org/10.1093/sleepadvances/zpae043",
+  },
+  karnani2011: {
+    text: "Karnani, M., & Burdakov, D. (2011). Multiple hypothalamic circuits sense and regulate glucose levels. American Journal of Physiology - Regulatory, Integrative and Comparative Physiology, 300(1), R47-R55.",
+    url: "https://doi.org/10.1152/ajpregu.00527.2010",
+  },
+  krahn2021: {
+    text: "Krahn, L. E., Zee, P. C., & Thorpy, M. J. (2022). Current understanding of narcolepsy 1 and its comorbidities: what clinicians need to know. Advances in Therapy, 39(1), 221-243.",
+    url: "https://doi.org/10.1007/s12325-021-01992-4",
+  },
+  lecomte2020: {
+    text: "Lecomte, A., Barateau, L., Pereira, P., Paulin, L., Auvinen, P., Scheperjans, F., & Dauvilliers, Y. (2020). Gut microbiota composition is associated with narcolepsy type 1. Neurology: Neuroimmunology & Neuroinflammation, 7(6), e896.",
+    url: "https://doi.org/10.1212/NXI.0000000000000896",
+  },
+  leonard2013: {
+    text: "Leonard, C. S., & Kukkonen, J. P. (2014). Orexin/hypocretin receptor signalling: a functional perspective. British Journal of Pharmacology, 171(2), 294-313.",
+    url: "https://doi.org/10.1111/bph.12296",
+  },
+  liu2019: {
+    text: "Liu, L., Wang, Q., Liu, A., Lan, X., Huang, Y., Zhao, Z., Jie, H., Chen, J., & Zhao, Y. (2019). Physiological implications of orexins/hypocretins on energy metabolism and adipose tissue development. ACS Omega, 5(1), 547-555.",
+    url: "https://doi.org/10.1021/acsomega.9b03106",
+  },
+  shiuchi2009: {
+    text: "Shiuchi, T., Haque, M. S., Okamoto, S., et al. (2009). Hypothalamic orexin stimulates feeding-associated glucose utilization in skeletal muscle via sympathetic nervous system. Cell Metabolism, 10(6), 466-480.",
+    url: "https://doi.org/10.1016/j.cmet.2009.09.013",
+  },
+  sieminski2016: {
+    text: "Sieminski, M., & Partinen, M. (2016). \"Non-dipping\" is equally frequent in narcoleptic patients and in patients with insomnia. Sleep and Biological Rhythms, 14, 31-36.",
+    url: "https://doi.org/10.1007/s41105-015-0004-z",
+  },
+  tsuneki2012: {
+    text: "Tsuneki, H., Wada, T., & Sasaoka, T. (2012). Role of orexin in the central regulation of glucose and energy homeostasis. Endocrine Journal, 59(5), 365-374.",
+    url: "https://www.jstage.jst.go.jp/article/endocrj/59/5/59_EJ12-0030/_article",
+  },
+  verstraete2025: {
+    text: "Verstraete, L., & Van Den Bossche, M. (2025). Narcolepsy and psychiatric comorbidity: a review of the literature. International Journal of Clinical and Health Psychology, 25(2).",
+    url: "https://www.elsevier.es/en-revista-international-journal-clinical-health-psychology-355-articulo-narcolepsy-psychiatric-comorbidity-review-literature-S1697260025000493",
+  },
 };
