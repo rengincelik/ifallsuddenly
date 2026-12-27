@@ -63,57 +63,77 @@ export default {
 
 		beyond: {
 			title: "Beyond sleep",
-			lead: "Orexin does more than keep us awake. It also plays a part in heart rate, blood pressure, appetite, energy use and body temperature. So narcolepsy, especially Type 1, is more than sleep. Not everyone experiences what is listed below.[@mahler2014]",
+			lead: "Orexin does more than keep us awake. It also plays a part in heart rate, blood pressure, appetite, energy use and body temperature. So narcolepsy, especially Type 1, is more than sleep. Not everyone experiences what is listed below.[@mahler2014] Its effect on organs such as the heart and gut is largely indirect, through the autonomic nervous system.",
+			nodes: [
+				{ id: "sleep", title: "Sleep and wake" },
+				{ id: "mood", title: "Mood" },
+				{ id: "weight", title: "Weight" },
+				{ id: "temp", title: "Body temperature" },
+				{ id: "heart", title: "Heart and vessels" },
+				{ id: "bladder", title: "Bladder" },
+				{ id: "gut", title: "Gut" },
+				{ id: "chem", title: "Brain chemicals" },
+				{ id: "hub", title: "Orexin" },
+			],
 			cards: [
 				{
+					node: "sleep",
 					title: "The sleep-wake stabiliser",
 					body: [
 						"Two groups of brain cells, one promoting wakefulness and one promoting sleep, suppress each other like a seesaw. Orexin holds the seesaw in place. Without it, switches between sleep and wake become sudden and frequent.[@saper2010]",
 					],
 				},
 				{
+					node: "chem",
 					title: "Other brain chemicals",
 					body: [
 						"Orexin neurons excite areas that use serotonin, noradrenaline, dopamine, histamine and acetylcholine.[@schone2017]",
 					],
 				},
 				{
+					node: "mood",
 					title: "Mood and depression",
 					body: [
 						"Orexin is also linked to motivation, reward and the stress response, mostly shown in animal studies.[@mahler2014] Depression or depressive symptoms are common in narcolepsy: about one in three people in a meta-analysis of 31 studies.[@li2021] Orexin deficiency alone cannot be named as the cause. If you have been feeling low for a long time, tell your doctor; it can be treated.",
 					],
 				},
 				{
+					node: "temp",
 					title: "Body temperature at night",
 					body: [
 						"In healthy sleep, core body temperature falls. In a small 2016 study, people with Type 1 narcolepsy had a higher core temperature in the first part of the night and lower skin temperature on hands and feet at night.[@vanderheide2016]",
 					],
 				},
 				{
+					node: "bladder",
 					title: "Getting up to pee at night",
 					body: [
 						"The body normally makes less urine during sleep.[@song2024] Broken sleep may affect this rhythm. Bladder complaints are reported more often in Type 1 narcolepsy,[@barateau2019] but we found no study measuring night-time urine production in narcolepsy. Frequent night-time urination can have other causes (diabetes, sleep apnea, urinary problems, medicines), so ask a doctor.",
 					],
 				},
 				{
+					node: "heart",
 					title: "Heart and blood vessels",
 					body: [
 						"Blood pressure normally drops during sleep. In Type 1 narcolepsy this drop is more often reduced.[@jennum2021] In large insurance data, stroke and heart failure were more frequent in people with narcolepsy.[@benjoseph2023] This is an association: how much comes from orexin and how much from other conditions and medicines is not clear.",
 					],
 				},
 				{
+					node: "weight",
 					title: "Weight and metabolism",
 					body: [
 						"In Type 1 narcolepsy, weight gain is possible without eating more, and obesity is more common.[@straat2020] The gain can be most marked around the start of the disease. The reason is not fully known.[@dhafar2022]",
 					],
 				},
 				{
+					node: "hub",
 					title: "Automatic body functions",
 					body: [
 						"In a study of 92 people with Type 1 narcolepsy who were not on medication, complaints about digestion, bladder, blood pressure, body temperature, eyes and sexual function were reported more often than in the comparison group.[@barateau2019]",
 					],
 				},
 				{
+					node: "gut",
 					title: "Gut bacteria (being studied)",
 					body: [
 						"Some small studies found differences in the gut bacteria of people with Type 1 narcolepsy. Whether this is a cause or a result is unknown.[@zhang2021]",

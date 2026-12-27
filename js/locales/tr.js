@@ -73,57 +73,77 @@ export default {
 
 		beyond: {
 			title: "Uykudan fazlası",
-			lead: "Oreksin yalnızca uyanıklığı yönetmez. Kalp atışı, tansiyon, iştah, enerji kullanımı ve vücut ısısı gibi işlerde de payı vardır. Bu yüzden narkolepsi, özellikle Tip 1, uykudan fazlasıdır. Aşağıdakiler her hastada görülmez.[@mahler2014]",
+			lead: "Oreksin yalnızca uyanıklığı yönetmez. Kalp atışı, tansiyon, iştah, enerji kullanımı ve vücut ısısı gibi işlerde de payı vardır. Bu yüzden narkolepsi, özellikle Tip 1, uykudan fazlasıdır. Aşağıdakiler her hastada görülmez.[@mahler2014] Kalp ve sindirim gibi organlara etkisi büyük ölçüde otonom sinir sistemi üzerinden, yani dolaylıdır.",
+			nodes: [
+				{ id: "sleep", title: "Uyku ve uyanıklık" },
+				{ id: "mood", title: "Duygu durumu" },
+				{ id: "weight", title: "Kilo" },
+				{ id: "temp", title: "Vücut ısısı" },
+				{ id: "heart", title: "Kalp ve damarlar" },
+				{ id: "bladder", title: "Mesane" },
+				{ id: "gut", title: "Bağırsak" },
+				{ id: "chem", title: "Beyin kimyasalları" },
+				{ id: "hub", title: "Oreksin" },
+			],
 			cards: [
 				{
+					node: "sleep",
 					title: "Uyku-uyanıklık dengeleyicisi",
 					body: [
 						"Beyinde uyanıklığı ve uykuyu destekleyen iki hücre grubu, bir tahterevalli gibi birbirini baskılar. Oreksin bu tahterevalliyi yerinde tutar. Eksik olduğunda uyku ile uyanıklık arasında ani ve sık geçişler olur.[@saper2010]",
 					],
 				},
 				{
+					node: "chem",
 					title: "Diğer beyin kimyasalları",
 					body: [
 						"Oreksin nöronları serotonin, noradrenalin, dopamin, histamin ve asetilkolin kullanan bölgeleri uyarır.[@schone2017]",
 					],
 				},
 				{
+					node: "mood",
 					title: "Duygu durumu ve depresyon",
 					body: [
 						"Oreksin motivasyon, ödül ve stres tepkisiyle de ilişkilidir; bulguların çoğu hayvan çalışmalarındandır.[@mahler2014] Narkolepside depresyon ya da depresif belirtiler yaygındır: 31 çalışmalık bir meta-analizde yaklaşık üç kişiden biri.[@li2021] Nedeni tek başına oreksin eksikliğidir denemez. Kendini uzun süredir kötü hissediyorsan bunu doktoruna söyle; tedavi edilebilir.",
 					],
 				},
 				{
+					node: "temp",
 					title: "Gece vücut ısısı",
 					body: [
 						"Sağlıklı uykuda vücudun iç ısısı düşer. 2016'daki küçük bir çalışmada Tip 1 narkolepsisi olanların gecenin ilk bölümünde iç ısısı daha yüksek, gece el-ayak cilt ısısı daha düşük ölçülmüştür.[@vanderheide2016]",
 					],
 				},
 				{
+					node: "bladder",
 					title: "Gece tuvalete kalkmak",
 					body: [
 						"Vücut normalde uykuda daha az idrar üretir.[@song2024] Uykunun bölünmesi bu düzeni etkileyebilir. Tip 1 narkolepside mesane yakınmaları daha sık bildirilmiştir,[@barateau2019] ancak narkolepside gece idrar üretimini ölçen bir çalışma bulamadık. Sık gece idrarının başka nedenleri de olabilir (şeker hastalığı, uyku apnesi, idrar yolu sorunları, ilaçlar); doktora danış.",
 					],
 				},
 				{
+					node: "heart",
 					title: "Kalp ve damarlar",
 					body: [
 						"Tansiyon normalde uykuda düşer. Tip 1 narkolepside bu düşüşün azaldığı daha sık görülür.[@jennum2021] Büyük sigorta verilerinde narkolepsisi olanlarda inme ve kalp yetmezliği daha sık çıkmıştır.[@benjoseph2023] Bu bir ilişkidir; ne kadarının oreksinden, ne kadarının eşlik eden hastalıklardan ve ilaçlardan geldiği net değildir.",
 					],
 				},
 				{
+					node: "weight",
 					title: "Kilo ve metabolizma",
 					body: [
 						"Tip 1 narkolepside fazla yemeden de kilo almak mümkündür ve obezite daha sık görülür.[@straat2020] Artış özellikle hastalığın başında belirgin olabilir. Nedeni tam bilinmiyor.[@dhafar2022]",
 					],
 				},
 				{
+					node: "hub",
 					title: "İstemsiz çalışan sistemler",
 					body: [
 						"İlaç kullanmayan, Tip 1 narkolepsisi olan 92 kişiyle yapılan bir çalışmada sindirim, mesane, tansiyon, vücut ısısı, göz ve cinsel işlevle ilgili yakınmalar karşılaştırma grubuna göre daha fazla bildirilmiştir.[@barateau2019]",
 					],
 				},
 				{
+					node: "gut",
 					title: "Bağırsak bakterileri (araştırılıyor)",
 					body: [
 						"Bazı küçük çalışmalar Tip 1 narkolepside bağırsak bakterilerinin farklı olduğunu bulmuştur. Bunun neden mi sonuç mu olduğu bilinmiyor.[@zhang2021]",

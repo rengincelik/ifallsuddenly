@@ -612,5 +612,19 @@ sup { line-height: 0; }
 }
 
 /* Açılır kartlı kutular biraz daha yüksek, kartlar görünsün */
-#narcolepsy-scroll-box, #beyond-scroll-box { max-height: 26rem; }
-#narcolepsy-scroll-box.is-expanded, #beyond-scroll-box.is-expanded { max-height: 70vh; }
+#narcolepsy-scroll-box { max-height: 26rem; }
+#narcolepsy-scroll-box.is-expanded { max-height: 70vh; }
+
+/* Oreksin şeması: ortada merkez, çevresinde sekiz başlık, seçilenin metni altta */
+.orexin-ring { position: relative; max-width: 26rem; aspect-ratio: 1 / 1.08; margin: 2.5rem auto 1.5rem; }
+.orexin-ring::before { content: ""; position: absolute; inset: 11% 13%; border: 2px dashed var(--border); border-radius: 50%; }
+.orexin-ring button { position: absolute; transform: translate(-50%, -50%); font: inherit; color: var(--text); cursor: pointer; }
+.orexin-hub { left: 50%; top: 50%; width: 30%; aspect-ratio: 1; border-radius: 50%; background: var(--accent-soft); border: 4px solid var(--accent); font-weight: 600 !important; }
+.orexin-item { width: 26%; padding: 0; border: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: .2rem; font-size: .78rem !important; line-height: 1.2; }
+.orexin-item img { width: 3.5rem; height: 3.5rem; border-radius: 50%; border: 2px solid transparent; }
+.orexin-ring button[aria-expanded="true"] img { border-color: var(--accent-strong); transform: scale(1.12); }
+.orexin-item[aria-expanded="true"] { font-weight: 600 !important; }
+.orexin-hub[aria-expanded="true"] { border-color: var(--accent-strong); }
+.orexin-panel { padding: 0 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.orexin-panel h3 { margin: 1rem 0 .35rem; font-size: 1.05rem; }
+.orexin-panel p { margin: 0 0 1rem; }

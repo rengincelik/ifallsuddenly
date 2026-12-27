@@ -143,20 +143,16 @@
 	<section id="beyond" class="section">
 		<div class="container">
 			<h2 id="beyond-title" data-i18n="narcolepsy.beyond.title"></h2>
-			<div class="scroll-box" id="beyond-scroll-box" data-rich-block="beyond" tabindex="0" role="region" aria-labelledby="beyond-title">
+			<!-- Oreksin şeması: dairesel (richtext.js, narcolepsy.beyond.nodes + cards[].node) -->
+			<div class="orexin" data-rich-block="beyond">
 				<p data-i18n-rich="narcolepsy.beyond.lead"></p>
-				<div class="info-cards" data-i18n-rich-cards="narcolepsy.beyond.cards"></div>
+				<div class="orexin-map" data-i18n-rich-map="narcolepsy.beyond"></div>
 				<p class="muted" data-i18n="narcolepsy.beyond.note"></p>
 				<details class="refs-details">
 					<summary data-i18n-rich="refs.prompt"></summary>
 					<div class="refs" data-refs hidden></div>
 				</details>
 			</div>
-			<button type="button" class="btn btn-ghost scroll-toggle"
-					data-scroll-toggle="beyond-scroll-box"
-					aria-controls="beyond-scroll-box"
-					aria-expanded="false"
-					hidden></button>
 		</div>
 	</section>
 
