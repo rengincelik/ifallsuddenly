@@ -85,6 +85,13 @@ export default {
 					],
 				},
 				{
+					node: "sleep",
+					title: "Attention and memory",
+					body: [
+						"Staying awake and keeping attention are closely linked. In Type 1 narcolepsy the clearest difficulty is with attention, especially in tasks that need long focus. Planning and managing your thinking can be moderately affected, and memory more mildly. This is not laziness or lack of interest.[@harel2024]",
+					],
+				},
+				{
 					node: "chem",
 					title: "Other brain chemicals",
 					body: [
@@ -95,14 +102,14 @@ export default {
 					node: "mood",
 					title: "Mood and depression",
 					body: [
-						"Orexin is also linked to motivation, reward and the stress response, mostly shown in animal studies.[@mahler2014] Depression or depressive symptoms are common in narcolepsy: about one in three people in a meta-analysis of 31 studies.[@li2021] Orexin deficiency alone cannot be named as the cause. If you have been feeling low for a long time, tell your doctor; it can be treated.",
+						"Orexin is also linked to motivation, reward and the stress response, mostly shown in animal studies.[@mahler2014] Depression or depressive symptoms are common in narcolepsy: about one in three people in a meta-analysis of 31 studies.[@li2021] Results vary widely between studies, and orexin deficiency alone cannot be named as the cause. If you have been feeling low for a long time, tell your doctor; it can be treated.",
 					],
 				},
 				{
 					node: "temp",
 					title: "Body temperature at night",
 					body: [
-						"In healthy sleep, core body temperature falls. In a small 2016 study, people with Type 1 narcolepsy had a higher core temperature in the first part of the night and lower skin temperature on hands and feet at night.[@vanderheide2016]",
+						"In healthy sleep, core body temperature falls. In a small 2016 study, people with Type 1 narcolepsy had a higher core temperature in the first part of the night lower skin temperature on hands and feet at night, and higher skin temperature in the morning.[@vanderheide2016]",
 					],
 				},
 				{
@@ -116,14 +123,26 @@ export default {
 					node: "heart",
 					title: "Heart and blood vessels",
 					body: [
-						"Blood pressure normally drops during sleep. In Type 1 narcolepsy this drop is more often reduced.[@jennum2021] In large insurance data, stroke and heart failure were more frequent in people with narcolepsy.[@benjoseph2023] This is an association: how much comes from orexin and how much from other conditions and medicines is not clear.",
+						"Blood pressure normally drops during sleep. In Type 1 narcolepsy this drop is more often reduced.[@jennum2021] In a study of people not on medication, blood pressure did not drop enough at night in about one in three, compared with 3% of the comparison group.[@dauvilliers2012] Another study, comparing with people who had insomnia, found no difference.[@sieminski2016] In large insurance data, stroke and heart failure were more frequent in people with narcolepsy.[@benjoseph2023] This is an association: how much comes from orexin and how much from other conditions and medicines is not clear.",
 					],
 				},
 				{
 					node: "weight",
 					title: "Weight and metabolism",
 					body: [
-						"In Type 1 narcolepsy, weight gain is possible without eating more, and obesity is more common.[@straat2020] The gain can be most marked around the start of the disease. The reason is not fully known.[@dhafar2022]",
+						"Orexin plays a part in regulating eating, energy use and heat production. In Type 1 narcolepsy obesity is more common, and weight gain is possible without eating more.[@straat2020] The gain can be most marked around the start of the disease.[@dhafar2022] The reason is not fully known: in small studies, energy use at rest and glucose tolerance test results were similar to the comparison group.[@fronczek2008][@beitinger2012]",
+					],
+				},
+				{
+					node: "hub",
+					title: "What does orexin do in the body?",
+					body: [
+						"Tracks energy status: it adjusts its activity to blood sugar and to hunger and fullness signals.[@karnani2011]",
+						"Blood sugar: through the nervous system it affects the liver, pancreas and muscles; depending on the situation it can raise or lower blood sugar.[@tsuneki2012]",
+						"Fuel use in cells: it supports sugar uptake by muscle and fat cells.[@shiuchi2009][@hakizimana2025]",
+						"Heat and energy use: it increases heat production in brown fat and movement during the day.[@liu2019]",
+						"Other: it plays a role in appetite, digestion, hormones, the heart and blood vessels, and pain.[@leonard2013][@liu2019]",
+						"Narcolepsy is different in everyone; not all of these functions are affected in every person. Much of this knowledge comes from basic research.",
 					],
 				},
 				{
@@ -134,10 +153,17 @@ export default {
 					],
 				},
 				{
+					node: "hub",
+					title: "What can come with narcolepsy",
+					body: [
+						"Some conditions are more common in people with narcolepsy: anxiety disorders, attention deficit hyperactivity disorder (ADHD),[@verstraete2025] sleep apnea, acting out dreams (REM sleep behaviour disorder), and headache or migraine.[@krahn2021] Not all of them are caused by orexin, and not everyone has them. They may need treatment, so they are worth mentioning to your doctor.",
+					],
+				},
+				{
 					node: "gut",
 					title: "Gut bacteria (being studied)",
 					body: [
-						"Some small studies found differences in the gut bacteria of people with Type 1 narcolepsy. Whether this is a cause or a result is unknown.[@zhang2021]",
+						"Some small studies found differences in the gut bacteria of people with Type 1 narcolepsy. Whether this is a cause or a result is unknown.[@lecomte2020][@zhang2021]",
 					],
 				},
 			],

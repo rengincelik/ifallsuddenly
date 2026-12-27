@@ -95,6 +95,13 @@ export default {
 					],
 				},
 				{
+					node: "sleep",
+					title: "Dikkat ve hafıza",
+					body: [
+						"Uyanık kalmak ve dikkati sürdürmek birbirine yakından bağlıdır. Tip 1 narkolepside en belirgin zorlanma dikkattedir, özellikle uzun süre odaklanmayı gerektiren işlerde. Planlama ve düşünceyi yönetme becerileri orta düzeyde, hafıza ise daha hafif etkilenebilir. Bunlar tembellik ya da ilgisizlik değildir.[@harel2024]",
+					],
+				},
+				{
 					node: "chem",
 					title: "Diğer beyin kimyasalları",
 					body: [
@@ -105,14 +112,14 @@ export default {
 					node: "mood",
 					title: "Duygu durumu ve depresyon",
 					body: [
-						"Oreksin motivasyon, ödül ve stres tepkisiyle de ilişkilidir; bulguların çoğu hayvan çalışmalarındandır.[@mahler2014] Narkolepside depresyon ya da depresif belirtiler yaygındır: 31 çalışmalık bir meta-analizde yaklaşık üç kişiden biri.[@li2021] Nedeni tek başına oreksin eksikliğidir denemez. Kendini uzun süredir kötü hissediyorsan bunu doktoruna söyle; tedavi edilebilir.",
+						"Oreksin motivasyon, ödül ve stres tepkisiyle de ilişkilidir; bulguların çoğu hayvan çalışmalarındandır.[@mahler2014] Narkolepside depresyon ya da depresif belirtiler yaygındır: 31 çalışmalık bir meta-analizde yaklaşık üç kişiden biri.[@li2021] Çalışmalar arasında fark büyüktür ve nedeni tek başına oreksin eksikliğidir denemez. Kendini uzun süredir kötü hissediyorsan bunu doktoruna söyle; tedavi edilebilir.",
 					],
 				},
 				{
 					node: "temp",
 					title: "Gece vücut ısısı",
 					body: [
-						"Sağlıklı uykuda vücudun iç ısısı düşer. 2016'daki küçük bir çalışmada Tip 1 narkolepsisi olanların gecenin ilk bölümünde iç ısısı daha yüksek, gece el-ayak cilt ısısı daha düşük ölçülmüştür.[@vanderheide2016]",
+						"Sağlıklı uykuda vücudun iç ısısı düşer. 2016'daki küçük bir çalışmada Tip 1 narkolepsisi olanların gecenin ilk bölümünde iç ısısı daha yüksek, gece el-ayak cilt ısısı daha düşük, sabah cilt ısısı ise daha yüksek ölçülmüştür.[@vanderheide2016]",
 					],
 				},
 				{
@@ -126,14 +133,26 @@ export default {
 					node: "heart",
 					title: "Kalp ve damarlar",
 					body: [
-						"Tansiyon normalde uykuda düşer. Tip 1 narkolepside bu düşüşün azaldığı daha sık görülür.[@jennum2021] Büyük sigorta verilerinde narkolepsisi olanlarda inme ve kalp yetmezliği daha sık çıkmıştır.[@benjoseph2023] Bu bir ilişkidir; ne kadarının oreksinden, ne kadarının eşlik eden hastalıklardan ve ilaçlardan geldiği net değildir.",
+						"Tansiyon normalde uykuda düşer. Tip 1 narkolepside bu düşüşün azaldığı daha sık görülür.[@jennum2021] İlaç kullanmayan hastalarla yapılan bir çalışmada tansiyonu gece yeterince düşmeyenlerin oranı yaklaşık üçte bir, karşılaştırma grubunda %3 olmuştur.[@dauvilliers2012] Karşılaştırma grubu uykusuzluk yaşayan hastalar olan başka bir çalışmada ise fark bulunmamıştır.[@sieminski2016] Büyük sigorta verilerinde narkolepsisi olanlarda inme ve kalp yetmezliği daha sık çıkmıştır.[@benjoseph2023] Bu bir ilişkidir; ne kadarının oreksinden, ne kadarının eşlik eden hastalıklardan ve ilaçlardan geldiği net değildir.",
 					],
 				},
 				{
 					node: "weight",
 					title: "Kilo ve metabolizma",
 					body: [
-						"Tip 1 narkolepside fazla yemeden de kilo almak mümkündür ve obezite daha sık görülür.[@straat2020] Artış özellikle hastalığın başında belirgin olabilir. Nedeni tam bilinmiyor.[@dhafar2022]",
+						"Oreksin beslenme, enerji kullanımı ve ısı üretiminin düzenlenmesinde rol oynar. Tip 1 narkolepside obezite daha sık görülür ve fazla yemeden de kilo almak mümkündür.[@straat2020] Artış özellikle hastalığın başında belirgin olabilir.[@dhafar2022] Nedeni tam bilinmiyor: küçük çalışmalarda dinlenme sırasındaki enerji harcaması ve şeker yükleme testi sonuçları karşılaştırma grubuna benzer çıkmıştır.[@fronczek2008][@beitinger2012]",
+					],
+				},
+				{
+					node: "hub",
+					title: "Oreksin vücutta ne yapar?",
+					body: [
+						"Enerji durumunu izler: kandaki şeker ve açlık-tokluk sinyallerine göre çalışmasını ayarlar.[@karnani2011]",
+						"Kan şekeri: sinir sistemi üzerinden karaciğer, pankreas ve kasları etkiler; duruma göre şekeri yükseltebilir ya da düşürebilir.[@tsuneki2012]",
+						"Hücrelerin yakıt kullanımı: kas ve yağ hücrelerinin şeker almasını destekler.[@shiuchi2009][@hakizimana2025]",
+						"Isı ve enerji harcama: kahverengi yağda ısı üretimini ve gün içi hareketi artırır.[@liu2019]",
+						"Diğer: iştah, sindirim, hormonlar, kalp-damar sistemi ve ağrı düzenlenmesinde rol alır.[@leonard2013][@liu2019]",
+						"Narkolepsi herkeste farklı seyreder; bu işlevlerin hepsi her hastada etkilenmez. Bilgilerin önemli bölümü temel araştırmalara dayanır.",
 					],
 				},
 				{
@@ -144,10 +163,17 @@ export default {
 					],
 				},
 				{
+					node: "hub",
+					title: "Narkolepsiye eşlik edebilenler",
+					body: [
+						"Narkolepsisi olanlarda bazı durumlar daha sık görülür: kaygı bozuklukları, dikkat eksikliği ve hiperaktivite (DEHB),[@verstraete2025] uyku apnesi, rüyayı hareketlerle canlandırma (REM uykusu davranış bozukluğu) ve baş ağrısı ya da migren.[@krahn2021] Bunların hepsi oreksinden kaynaklanmaz ve herkeste görülmez. Tedavi gerektirebilecekleri için doktoruna söylemeye değer.",
+					],
+				},
+				{
 					node: "gut",
 					title: "Bağırsak bakterileri (araştırılıyor)",
 					body: [
-						"Bazı küçük çalışmalar Tip 1 narkolepside bağırsak bakterilerinin farklı olduğunu bulmuştur. Bunun neden mi sonuç mu olduğu bilinmiyor.[@zhang2021]",
+						"Bazı küçük çalışmalar Tip 1 narkolepside bağırsak bakterilerinin farklı olduğunu bulmuştur. Bunun neden mi sonuç mu olduğu bilinmiyor.[@lecomte2020][@zhang2021]",
 					],
 				},
 			],
