@@ -14,6 +14,8 @@ The website includes:
 - **Narcolepsy screening:** A preliminary screening based on the Swiss Narcolepsy Scale (SNS).
 - **Daytime sleepiness assessment:** The Epworth Sleepiness Scale (ESS).
 - **Symptom guide:** Explanations of common narcolepsy symptoms.
+- **Beyond sleep:** A tappable diagram of what orexin does elsewhere in the body.
+- **Feedback:** One-tap reactions and a short message form, private or shareable on the site.
 - **Resources:** Further information and useful references.
 - **Bilingual interface:** English and Turkish support.
 - **Light and dark themes:** A theme option for comfortable reading.
@@ -31,11 +33,12 @@ The website includes:
   ```
 - **Data-driven questionnaires** — each test's scoring rules (weights, thresholds or bands) are defined in `js/config.js`. Adding a test means a config entry, its translations and one ID in the worker's allow-list; no new UI code.
 - **Own i18n engine** — `js/i18n.js` translates the page; each language is a separate module loaded with dynamic `import()`. English always loads as the fallback for missing keys; other languages load only when selected.
-- **Serverless counter API** (`worker/`) — a Cloudflare Worker with a D1 database counts page views and completed tests:
-  - `GET /tally`, `POST /tally/view`, `POST /tally/test/<id>`
+- **Serverless counter API** (`worker/`) — a Cloudflare Worker with a D1 database counts page views, completed tests and reactions, and stores public messages:
+  - `GET /tally`, `POST /tally/view`, `POST /tally/test/<id>`, `POST /tally/reaction/<id>`
+  - `GET /messages`, `POST /messages`; messages appear only after approval on a password-protected `/admin` page
   - origin allow-list (CORS), JSON content-type check, per-IP rate limit on writes (30 requests/minute)
   - atomic upserts (`INSERT … ON CONFLICT DO UPDATE`)
-- **Privacy by design** — answers and scores stay in the browser's memory and are never sent anywhere. The API stores anonymous counters and, if a visitor chooses to share one publicly, their message and nickname.
+- **Privacy by design** — answers and scores stay in the browser's memory and are never sent anywhere. The API stores anonymous counters and, if a visitor chooses to share one publicly, their message and nickname. The message form also sends an e-mail through Web3Forms; private messages go only there.
 - **Light/dark themes and responsive layout** in plain CSS.
 
 To run locally, serve the folder with a static server (ES modules do not load from `file://`):
